@@ -1531,7 +1531,7 @@
       window.open(waUrl, '_blank');
     }
 
-    // Handle Contact Form Submit -> Direct submission via FormSubmit AJAX
+    // Handle Contact Form Submit -> Direct submission via FormSubmit JSON AJAX with timeout & Gmail fallback
     async function handleFormSubmit(event) {
       event.preventDefault();
       const form = event.target;
@@ -1539,10 +1539,13 @@
       const submitText = document.getElementById('submit-btn-text');
       const toast = document.getElementById('form-toast');
 
-      const name = document.getElementById('form-name').value;
-      const email = document.getElementById('form-email').value;
-      const subject = document.getElementById('form-subject').value;
-      const message = document.getElementById('form-message').value;
+      const name = document.getElementById('form-name').value.trim();
+      const email = document.getElementById('form-email').value.trim();
+      const subject = document.getElementById('form-subject').value.trim();
+      const message = document.getElementById('form-message').value.trim();
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=nausadalam9714@gmail.com&su=${encodeURIComponent(subject + ' - from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
+      const mailtoUrl = `mailto:nausadalam9714@gmail.com?subject=${encodeURIComponent(subject + ' - from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
 
       // Loading state
       submitBtn.disabled = true;
@@ -1555,20 +1558,53 @@
         toast.className = 'form-toast';
       }
 
+      // FormSubmit AJAX requires an HTTP(S) origin; fall back directly to Gmail Compose on file://
+      if (window.location.protocol === 'file:') {
+        window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        if (toast) {
+          toast.className = 'form-toast warning';
+          toast.innerHTML = 'Opened a pre-filled draft in Gmail. <a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" style="color: #00f0ff; text-decoration: underline; font-weight: 700;">Open Gmail Compose &rarr;</a>';
+          toast.style.display = 'block';
+        }
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+        if (submitText) submitText.textContent = 'Send to Gmail';
+        return;
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+
       try {
-        const formData = new FormData(form);
         const response = await fetch('https://formsubmit.co/ajax/nausadalam9714@gmail.com', {
           method: 'POST',
-          body: formData,
+          signal: controller.signal,
           headers: {
+            'Content-Type': 'application/json',
             'Accept': 'application/json'
-          }
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            _subject: subject,
+            _replyto: email,
+            _captcha: 'false',
+            _template: 'table',
+            message: message
+          })
         });
 
-        const data = await response.json();
+        const rawText = await response.text();
+        let data = {};
+        try {
+          data = rawText ? JSON.parse(rawText) : {};
+        } catch (parseErr) {
+          throw new Error('Unexpected response from mail relay');
+        }
 
         // Accurately check FormSubmit's actual status flag
-        const isSuccess = data.success === 'true' || data.success === true;
+        const isSuccess = response.ok && (data.success === 'true' || data.success === true);
         const respMsg = (data.message || '').toLowerCase();
         const needsActivation = respMsg.includes('activation') || respMsg.includes('actived') || respMsg.includes('activate');
 
@@ -1583,7 +1619,7 @@
         } else if (needsActivation) {
           if (toast) {
             toast.className = 'form-toast warning';
-            toast.innerHTML = '📬 <strong>Action Required in your Gmail:</strong> FormSubmit sent an activation email to <strong>nausadalam9714@gmail.com</strong>. Please open Gmail (check Spam &amp; Promotions folders too) and click the <em>"Activate Form"</em> button. Once clicked once, all future messages will arrive directly in your inbox!';
+            toast.innerHTML = '📬 <strong>Action Required in your Gmail:</strong> FormSubmit sent an activation email to <strong>nausadalam9714@gmail.com</strong> (check Spam/Promotions and click <em>"Activate Form"</em> once). Meanwhile, <a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" style="color: #00f0ff; text-decoration: underline; font-weight: 700;">send via Gmail Compose &rarr;</a>.';
             toast.style.display = 'block';
           }
           if (submitText) submitText.textContent = 'Check Gmail Activation';
@@ -1592,22 +1628,23 @@
         }
       } catch (err) {
         console.error('Contact Form error:', err);
-        // Fallback for user in case of connection failure
-        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=nausadalam9714@gmail.com&su=${encodeURIComponent(subject + ' - from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
-        const mailtoUrl = `mailto:nausadalam9714@gmail.com?subject=${encodeURIComponent(subject + ' - from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
+        const reason = err && err.name === 'AbortError'
+          ? 'The mail server timed out.'
+          : 'Direct delivery could not complete.';
         if (toast) {
           toast.className = 'form-toast error';
-          toast.innerHTML = 'Direct online delivery failed. <a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" style="color: #00f0ff; text-decoration: underline; font-weight: 700;">Open in Gmail &rarr;</a>, <a href="' + mailtoUrl + '" style="color: #00f0ff; text-decoration: underline;">open email app</a>, or use <strong>Send via WhatsApp</strong> above.';
+          toast.innerHTML = reason + ' <a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" style="color: #00f0ff; text-decoration: underline; font-weight: 700;">Open in Gmail &rarr;</a>, <a href="' + mailtoUrl + '" style="color: #00f0ff; text-decoration: underline;">open email app</a>, or use <strong>Send via WhatsApp</strong> above.';
           toast.style.display = 'block';
         }
-        if (submitText) submitText.textContent = 'Delivery Error';
+        if (submitText) submitText.textContent = 'Use Gmail Fallback';
       } finally {
+        clearTimeout(timeoutId);
         setTimeout(() => {
           submitBtn.disabled = false;
           submitBtn.style.opacity = '1';
           submitBtn.style.cursor = 'pointer';
           if (submitText) submitText.textContent = 'Send to Gmail';
-        }, 4000);
+        }, 2500);
       }
     }
 
