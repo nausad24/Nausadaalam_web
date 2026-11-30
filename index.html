@@ -870,6 +870,35 @@
 
   <!-- Floating Contact Buttons (Bottom Right) -->
   <div class="floating-actions">
+    <!-- Play Song Button (Above Telegram) -->
+    <div class="music-player-wrap" id="music-player-wrap">
+      <button type="button"
+              class="contact-btn music-play-btn"
+              id="music-play-btn"
+              onclick="toggleMusicPlayer()"
+              aria-label="Play song"
+              aria-pressed="false"
+              title="Play Song">
+        <span class="music-play-icon" id="music-play-icon" aria-hidden="true">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </span>
+        <span class="contact-label music-btn-label" id="music-btn-label">Play Song</span>
+      </button>
+      <button type="button"
+              class="music-next-btn"
+              id="music-next-btn"
+              onclick="nextMusicTrack()"
+              aria-label="Next song"
+              title="Next Song"
+              style="display: none;">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+        </svg>
+      </button>
+    </div>
+
     <!-- Telegram Link (Above WhatsApp) -->
     <a href="http://t.me/Na0241" 
        class="contact-btn telegram-btn" 
@@ -1008,6 +1037,12 @@
       <div class="cert-modal-caption" id="cert-modal-caption"></div>
     </div>
   </div>
+
+  <!-- Audio Element for Website Song Player -->
+  <audio id="site-bg-audio" preload="none"></audio>
+
+  <!-- 123-Song Playlist Data -->
+  <script src="songs-data.js"></script>
 
   <!-- Paho MQTT WebSocket Client for Real-Time Live Presence -->
   <script src="paho-mqtt.min.js"></script>
@@ -1962,6 +1997,122 @@ Nausad Aalam's Details:
       div.textContent = text;
       return div.innerHTML;
     }
+
+    // ==========================================
+    // WEBSITE SONG PLAYER (123 MP3 TRACKS)
+    // ==========================================
+    (function initWebsiteMusicPlayer() {
+      const songs = Array.isArray(window.NAUSAD_SONGS) ? window.NAUSAD_SONGS : [];
+      const audio = document.getElementById('site-bg-audio');
+      const playBtn = document.getElementById('music-play-btn');
+      const playIcon = document.getElementById('music-play-icon');
+      const btnLabel = document.getElementById('music-btn-label');
+      const nextBtn = document.getElementById('music-next-btn');
+
+      if (!audio || !playBtn || !songs.length) return;
+
+      const PLAY_SVG = '<svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      const PAUSE_SVG = '<svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
+      let currentIndex = 0;
+      let hasStarted = false;
+      let consecutiveErrors = 0;
+
+      function formatSongTitle(filename) {
+        let name = filename.replace(/\.mp3$/i, '');
+        name = name.replace(/^\d{3}\s*-\s*/, '');
+        name = name.replace(/\s*\[[A-Za-z0-9_-]{8,15}\]$/, '');
+        const primaryPart = name.split(/\s*｜\s*/)[0].trim();
+        return primaryPart || name.trim();
+      }
+
+      function updateUI(isPlaying) {
+        const currentFile = songs[currentIndex] || '';
+        const cleanTitle = formatSongTitle(currentFile);
+        const shortLabel = cleanTitle.length > 20 ? cleanTitle.slice(0, 19).trim() + '…' : cleanTitle;
+
+        if (isPlaying) {
+          playBtn.classList.add('is-playing');
+          playBtn.setAttribute('aria-pressed', 'true');
+          playBtn.setAttribute('aria-label', `Pause ${cleanTitle}`);
+          playBtn.title = `Playing (${currentIndex + 1}/${songs.length}): ${cleanTitle}`;
+          if (playIcon) playIcon.innerHTML = PAUSE_SVG;
+          if (btnLabel) btnLabel.textContent = shortLabel;
+          if (nextBtn) nextBtn.style.display = 'flex';
+        } else {
+          playBtn.classList.remove('is-playing');
+          playBtn.setAttribute('aria-pressed', 'false');
+          playBtn.setAttribute('aria-label', hasStarted ? `Resume ${cleanTitle}` : 'Play song');
+          playBtn.title = hasStarted ? `Paused (${currentIndex + 1}/${songs.length}): ${cleanTitle}` : 'Play Song';
+          if (playIcon) playIcon.innerHTML = PLAY_SVG;
+          if (btnLabel) btnLabel.textContent = hasStarted ? 'Resume' : 'Play Song';
+          if (nextBtn) nextBtn.style.display = hasStarted ? 'flex' : 'none';
+        }
+      }
+
+      function loadTrack(index, shouldPlay) {
+        currentIndex = ((index % songs.length) + songs.length) % songs.length;
+        const filename = songs[currentIndex];
+        audio.src = 'mp3/' + encodeURIComponent(filename);
+        hasStarted = true;
+        if (shouldPlay) {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise
+              .then(() => {
+                consecutiveErrors = 0;
+                updateUI(true);
+              })
+              .catch(() => {
+                updateUI(false);
+              });
+          } else {
+            updateUI(true);
+          }
+        } else {
+          updateUI(false);
+        }
+      }
+
+      window.toggleMusicPlayer = function () {
+        if (!hasStarted || !audio.src) {
+          loadTrack(currentIndex, true);
+          return;
+        }
+        if (audio.paused) {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => updateUI(true)).catch(() => updateUI(false));
+          } else {
+            updateUI(true);
+          }
+        } else {
+          audio.pause();
+          updateUI(false);
+        }
+      };
+
+      window.nextMusicTrack = function () {
+        loadTrack(currentIndex + 1, true);
+      };
+
+      audio.addEventListener('ended', () => {
+        consecutiveErrors = 0;
+        loadTrack(currentIndex + 1, true);
+      });
+
+      audio.addEventListener('error', () => {
+        consecutiveErrors++;
+        if (consecutiveErrors < songs.length) {
+          loadTrack(currentIndex + 1, !audio.paused || hasStarted);
+        } else {
+          updateUI(false);
+        }
+      });
+
+      audio.addEventListener('play', () => updateUI(true));
+      audio.addEventListener('pause', () => updateUI(false));
+    })();
   </script>
 </body>
 </html>
