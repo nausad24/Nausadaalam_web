@@ -311,10 +311,10 @@
         <div class="avatar-frame">
           <img src="Nausad_Portrait.jpeg" alt="Nausad Aalam portrait" class="avatar-img">
         </div>
-        <div class="avatar-status-pill">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nausadalam9714@gmail.com&su=Connecting%20with%20Nausad%20Aalam" target="_blank" rel="noopener noreferrer" class="avatar-status-pill" title="Click to connect with Nausad on Gmail (nausadalam9714@gmail.com)" aria-label="Open to Connect via Gmail">
           <span class="status-indicator-dot"></span>
           <span>Open to Connect</span>
-        </div>
+        </a>
 
         <!-- Pulsing / Beating Heart Icon Animation -->
         <div class="heartbeat-badge" id="heartbeat-badge" title="Beating Heart" aria-label="Pulsing heart animation">
@@ -943,6 +943,7 @@
             <span class="ai-chat-play-icon" id="chat-music-play-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             </span>
+            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
             <span class="ai-chat-play-label" id="chat-music-btn-label">Play Song</span>
           </button>
           <button type="button"
@@ -956,6 +957,18 @@
               <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
             </svg>
           </button>
+          <button type="button"
+                  class="ai-btn-icon ai-chat-list-btn"
+                  id="chat-music-list-btn"
+                  onclick="toggleSongPicker()"
+                  aria-label="Browse 123 songs"
+                  title="Browse All 123 Songs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </button>
         </div>
         <div class="ai-header-actions">
           <button type="button" class="ai-btn-icon" onclick="openGeminiModal()" title="Gemini AI Settings / API Key" aria-label="Gemini AI Settings">
@@ -967,6 +980,25 @@
           <button type="button" class="ai-btn-icon" onclick="toggleAiChat()" title="Close Chat" aria-label="Close Chat">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
+        </div>
+        <div class="ai-chat-progress-track" id="chat-music-progress-track" title="Click to seek">
+          <div class="ai-chat-progress-fill" id="chat-music-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 123-Song Playlist Picker Overlay -->
+      <div class="song-picker-overlay" id="song-picker-overlay" style="display:none;">
+        <div class="song-picker-card">
+          <div class="song-picker-top">
+            <span class="song-picker-title">🎵 Songs (<span id="song-picker-count">123</span>)</span>
+            <div class="song-picker-actions">
+              <button type="button" class="song-mini-btn" onclick="prevMusicTrack()" title="Previous Song" aria-label="Previous Song">⏮</button>
+              <button type="button" class="song-mini-btn" onclick="toggleShuffleMode()" id="song-shuffle-btn" title="Shuffle Mode" aria-pressed="false">🔀</button>
+              <button type="button" class="gemini-card-close" onclick="closeSongPicker()" aria-label="Close song list">&times;</button>
+            </div>
+          </div>
+          <input type="search" id="song-picker-search" class="song-picker-search" placeholder="Search song or artist..." oninput="filterSongPicker(this.value)" autocomplete="off">
+          <div class="song-picker-list" id="song-picker-list"></div>
         </div>
       </div>
 
@@ -1099,15 +1131,48 @@
       if (e.key === 'Escape') closeCertModal();
     });
 
-    // Smooth scrolling & active nav state
+    // Smooth scrolling, active nav state & auto-hide top navbar
     const navLinks = document.querySelectorAll('.nav-links .nav-link');
     const sections = document.querySelectorAll('section');
+    const navbarWrapper = document.querySelector('.navbar-wrapper');
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navMenu = document.getElementById('nav-links');
+    let lastScrollY = window.scrollY || 0;
+
+    function updateNavbarVisibility(scrollDirectionDown) {
+      if (!navbarWrapper) return;
+      const isMobileMenuOpen = navMenu && navMenu.classList.contains('nav-open');
+      if (isMobileMenuOpen) {
+        navbarWrapper.classList.remove('navbar-hidden');
+        return;
+      }
+      if (typeof aiChatOpen !== 'undefined' && aiChatOpen) {
+        navbarWrapper.classList.add('navbar-hidden');
+        return;
+      }
+      const y = window.scrollY || 0;
+      if (y <= 60) {
+        navbarWrapper.classList.remove('navbar-hidden');
+      } else if (scrollDirectionDown && y > 90) {
+        navbarWrapper.classList.add('navbar-hidden');
+      } else if (!scrollDirectionDown) {
+        navbarWrapper.classList.remove('navbar-hidden');
+      }
+    }
 
     window.addEventListener('scroll', () => {
+      const currentY = window.scrollY || 0;
+      const scrollingDown = currentY > lastScrollY + 4;
+      const scrollingUp = currentY < lastScrollY - 4;
+      if (scrollingDown || scrollingUp || currentY <= 60) {
+        updateNavbarVisibility(scrollingDown);
+        lastScrollY = currentY;
+      }
+
       let current = '';
       sections.forEach(section => {
         const sectionTop = section.offsetTop - 120;
-        if (window.scrollY >= sectionTop) {
+        if (currentY >= sectionTop) {
           current = section.getAttribute('id');
         }
       });
@@ -1117,16 +1182,14 @@
           link.classList.add('active');
         }
       });
-    });
+    }, { passive: true });
 
     // Mobile nav toggle
-    const mobileToggle = document.getElementById('mobile-toggle');
-    const navMenu = document.getElementById('nav-links');
-
     if (mobileToggle && navMenu) {
       mobileToggle.addEventListener('click', () => {
         navMenu.classList.toggle('nav-open');
         mobileToggle.classList.toggle('active');
+        updateNavbarVisibility(false);
       });
 
       navLinks.forEach(link => {
@@ -1664,9 +1727,13 @@
       const inputEl = document.getElementById('ai-user-input');
       
       aiChatOpen = !aiChatOpen;
+      document.body.classList.toggle('ai-chat-is-open', aiChatOpen);
       if (windowEl) {
         windowEl.classList.toggle('chat-active', aiChatOpen);
         windowEl.setAttribute('aria-hidden', !aiChatOpen);
+      }
+      if (typeof updateNavbarVisibility === 'function') {
+        updateNavbarVisibility(false);
       }
       if (aiChatOpen && inputEl) {
         setTimeout(() => inputEl.focus(), 300);
@@ -1977,9 +2044,10 @@ Nausad Aalam's Details:
       msgContainer.appendChild(typingDiv);
       msgContainer.scrollTop = msgContainer.scrollHeight;
 
-      // 3. Query Gemini or smart local knowledge base
+      // 3. Query music command, Gemini, or smart local knowledge base
       try {
-        const botReply = await fetchAiReply(userText);
+        const musicReply = typeof handleChatMusicCommand === 'function' ? handleChatMusicCommand(userText) : null;
+        const botReply = musicReply || await fetchAiReply(userText);
         const activeTyping = document.getElementById('ai-typing-active');
         if (activeTyping) activeTyping.remove();
 
@@ -2039,6 +2107,14 @@ Nausad Aalam's Details:
       const chatBtnLabel = document.getElementById('chat-music-btn-label');
       const chatNextBtn = document.getElementById('chat-music-next-btn');
 
+      const progressTrack = document.getElementById('chat-music-progress-track');
+      const progressFill = document.getElementById('chat-music-progress-fill');
+      const pickerOverlay = document.getElementById('song-picker-overlay');
+      const pickerList = document.getElementById('song-picker-list');
+      const pickerCount = document.getElementById('song-picker-count');
+      const pickerSearch = document.getElementById('song-picker-search');
+      const shuffleBtn = document.getElementById('song-shuffle-btn');
+
       if (!audio || (!playBtn && !chatPlayBtn) || !songs.length) return;
 
       const PLAY_SVG = '<svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
@@ -2048,7 +2124,9 @@ Nausad Aalam's Details:
 
       let currentIndex = 0;
       let hasStarted = false;
+      let isShuffled = false;
       let consecutiveErrors = 0;
+      let searchQuery = '';
 
       function formatSongTitle(filename) {
         let name = filename.replace(/\.mp3$/i, '');
@@ -2056,6 +2134,22 @@ Nausad Aalam's Details:
         name = name.replace(/\s*\[[A-Za-z0-9_-]{8,15}\]$/, '');
         const primaryPart = name.split(/\s*｜\s*/)[0].trim();
         return primaryPart || name.trim();
+      }
+
+      function updateMediaSession(cleanTitle) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: cleanTitle,
+            artist: 'Nausad Aalam Playlist',
+            album: `Track ${currentIndex + 1} of ${songs.length}`,
+            artwork: [{ src: 'Nausad_Portrait.jpeg', sizes: '512x512', type: 'image/jpeg' }]
+          });
+          navigator.mediaSession.setActionHandler('play', () => window.toggleMusicPlayer());
+          navigator.mediaSession.setActionHandler('pause', () => window.toggleMusicPlayer());
+          navigator.mediaSession.setActionHandler('previoustrack', () => window.prevMusicTrack());
+          navigator.mediaSession.setActionHandler('nexttrack', () => window.nextMusicTrack());
+        } catch (e) {}
       }
 
       function syncButtonUI(btn, iconEl, labelEl, nxtBtn, iconSvg, isPlaying, cleanTitle, shortLabel) {
@@ -2079,20 +2173,74 @@ Nausad Aalam's Details:
         }
       }
 
+      function renderSongPicker() {
+        if (!pickerList) return;
+        const q = searchQuery.trim().toLowerCase();
+        const matches = [];
+        for (let i = 0; i < songs.length; i++) {
+          const title = formatSongTitle(songs[i]);
+          if (!q || songs[i].toLowerCase().includes(q) || title.toLowerCase().includes(q)) {
+            matches.push({ idx: i, title });
+          }
+        }
+        if (pickerCount) pickerCount.textContent = matches.length;
+        if (!matches.length) {
+          pickerList.innerHTML = '<div class="song-picker-empty">No matching songs found.</div>';
+          return;
+        }
+        pickerList.innerHTML = matches.map(m => {
+          const active = hasStarted && m.idx === currentIndex;
+          return `<button type="button" class="song-picker-item${active ? ' active' : ''}" data-idx="${m.idx}">
+            <span class="song-item-num">${String(m.idx + 1).padStart(3, '0')}</span>
+            <span class="song-item-name">${escapeHtml(m.title)}</span>
+            <span class="song-item-state">${active && !audio.paused ? '❚❚' : '▶'}</span>
+          </button>`;
+        }).join('');
+      }
+
+      if (pickerList) {
+        pickerList.addEventListener('click', (e) => {
+          const item = e.target.closest('.song-picker-item');
+          if (!item) return;
+          const idx = parseInt(item.getAttribute('data-idx'), 10);
+          if (!isNaN(idx)) {
+            if (hasStarted && idx === currentIndex) {
+              window.toggleMusicPlayer();
+            } else {
+              loadTrack(idx, true);
+            }
+          }
+        });
+      }
+
       function updateUI(isPlaying) {
         const currentFile = songs[currentIndex] || '';
         const cleanTitle = formatSongTitle(currentFile);
         const shortLabel = cleanTitle.length > 20 ? cleanTitle.slice(0, 19).trim() + '…' : cleanTitle;
-        const chatShortLabel = cleanTitle.length > 16 ? cleanTitle.slice(0, 15).trim() + '…' : cleanTitle;
+        const chatShortLabel = cleanTitle.length > 18 ? cleanTitle.slice(0, 17).trim() + '…' : cleanTitle;
 
         syncButtonUI(playBtn, playIcon, btnLabel, nextBtn, isPlaying ? PAUSE_SVG : PLAY_SVG, isPlaying, cleanTitle, shortLabel);
         syncButtonUI(chatPlayBtn, chatPlayIcon, chatBtnLabel, chatNextBtn, isPlaying ? CHAT_PAUSE_SVG : CHAT_PLAY_SVG, isPlaying, cleanTitle, chatShortLabel);
+        if (hasStarted) updateMediaSession(cleanTitle);
+        if (pickerOverlay && pickerOverlay.style.display !== 'none') renderSongPicker();
+      }
+
+      function getNextIndex(step) {
+        if (isShuffled && songs.length > 1) {
+          let rand = currentIndex;
+          while (rand === currentIndex) {
+            rand = Math.floor(Math.random() * songs.length);
+          }
+          return rand;
+        }
+        return ((currentIndex + step) % songs.length + songs.length) % songs.length;
       }
 
       function loadTrack(index, shouldPlay) {
         currentIndex = ((index % songs.length) + songs.length) % songs.length;
         const filename = songs[currentIndex];
         audio.src = 'mp3/' + encodeURIComponent(filename);
+        if (progressFill) progressFill.style.width = '0%';
         hasStarted = true;
         if (shouldPlay) {
           const playPromise = audio.play();
@@ -2132,18 +2280,96 @@ Nausad Aalam's Details:
       };
 
       window.nextMusicTrack = function () {
-        loadTrack(currentIndex + 1, true);
+        loadTrack(getNextIndex(1), true);
       };
+
+      window.prevMusicTrack = function () {
+        loadTrack(getNextIndex(-1), true);
+      };
+
+      window.toggleShuffleMode = function () {
+        isShuffled = !isShuffled;
+        if (shuffleBtn) {
+          shuffleBtn.classList.toggle('active', isShuffled);
+          shuffleBtn.setAttribute('aria-pressed', String(isShuffled));
+          shuffleBtn.title = isShuffled ? 'Shuffle: On' : 'Shuffle: Off';
+        }
+      };
+
+      window.toggleSongPicker = function () {
+        if (!pickerOverlay) return;
+        const open = pickerOverlay.style.display === 'none';
+        if (open) {
+          renderSongPicker();
+          pickerOverlay.style.display = 'flex';
+          if (pickerSearch) setTimeout(() => pickerSearch.focus(), 100);
+        } else {
+          pickerOverlay.style.display = 'none';
+        }
+      };
+
+      window.closeSongPicker = function () {
+        if (pickerOverlay) pickerOverlay.style.display = 'none';
+      };
+
+      window.filterSongPicker = function (val) {
+        searchQuery = val || '';
+        renderSongPicker();
+      };
+
+      window.handleChatMusicCommand = function (text) {
+        const lower = (text || '').trim().toLowerCase();
+        if (/^(pause|stop)(\s+(song|music|track))?$/i.test(lower)) {
+          if (!audio.paused) audio.pause();
+          return '⏸️ Paused the music player.';
+        }
+        if (/^(next|skip)(\s+(song|music|track))?$/i.test(lower)) {
+          window.nextMusicTrack();
+          return `⏭️ Playing next song: <strong>${escapeHtml(formatSongTitle(songs[currentIndex]))}</strong>`;
+        }
+        if (/^(prev|previous|back)(\s+(song|music|track))?$/i.test(lower)) {
+          window.prevMusicTrack();
+          return `⏮️ Playing previous song: <strong>${escapeHtml(formatSongTitle(songs[currentIndex]))}</strong>`;
+        }
+        const playMatch = lower.match(/^play(?:\s+(.+))?$/i);
+        if (playMatch) {
+          const query = (playMatch[1] || '').replace(/^(the\s+)?(song|music|track|a song)\s*/i, '').trim();
+          if (!query || query === 'song' || query === 'music') {
+            if (!hasStarted || audio.paused) window.toggleMusicPlayer();
+            return `🎵 Now playing: <strong>${escapeHtml(formatSongTitle(songs[currentIndex]))}</strong>`;
+          }
+          const foundIdx = songs.findIndex(s => s.toLowerCase().includes(query));
+          if (foundIdx !== -1) {
+            loadTrack(foundIdx, true);
+            return `🎵 Now playing: <strong>${escapeHtml(formatSongTitle(songs[foundIdx]))}</strong>`;
+          }
+        }
+        return null;
+      };
+
+      if (progressTrack) {
+        progressTrack.addEventListener('click', (e) => {
+          if (!audio.duration || isNaN(audio.duration)) return;
+          const rect = progressTrack.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          audio.currentTime = ratio * audio.duration;
+        });
+      }
+
+      audio.addEventListener('timeupdate', () => {
+        if (!progressFill || !audio.duration || isNaN(audio.duration)) return;
+        progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      });
 
       audio.addEventListener('ended', () => {
         consecutiveErrors = 0;
-        loadTrack(currentIndex + 1, true);
+        loadTrack(getNextIndex(1), true);
       });
 
       audio.addEventListener('error', () => {
         consecutiveErrors++;
         if (consecutiveErrors < songs.length) {
-          loadTrack(currentIndex + 1, !audio.paused || hasStarted);
+          loadTrack(getNextIndex(1), !audio.paused || hasStarted);
         } else {
           updateUI(false);
         }
