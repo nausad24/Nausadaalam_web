@@ -895,35 +895,6 @@
 
   <!-- Floating Contact Buttons (Bottom Right) -->
   <div class="floating-actions">
-    <!-- Play Song Button (Above Telegram) -->
-    <div class="music-player-wrap" id="music-player-wrap">
-      <button type="button"
-              class="contact-btn music-play-btn"
-              id="music-play-btn"
-              onclick="toggleMusicPlayer()"
-              aria-label="Play song"
-              aria-pressed="false"
-              title="Play Song">
-        <span class="music-play-icon" id="music-play-icon" aria-hidden="true">
-          <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-        </span>
-        <span class="contact-label music-btn-label" id="music-btn-label">Play Song</span>
-      </button>
-      <button type="button"
-              class="music-next-btn"
-              id="music-next-btn"
-              onclick="nextMusicTrack()"
-              aria-label="Next song"
-              title="Next Song"
-              style="display: none;">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-        </svg>
-      </button>
-    </div>
-
     <!-- Telegram Link (Above WhatsApp) -->
     <a href="http://t.me/Na0241" 
        class="contact-btn telegram-btn" 
@@ -2120,20 +2091,13 @@ Nausad Aalam's Details:
     (function initWebsiteMusicPlayer() {
       const songs = Array.isArray(window.NAUSAD_SONGS) ? window.NAUSAD_SONGS : [];
       const audio = document.getElementById('site-bg-audio');
-      const playBtn = document.getElementById('music-play-btn');
-      const playIcon = document.getElementById('music-play-icon');
-      const btnLabel = document.getElementById('music-btn-label');
-      const nextBtn = document.getElementById('music-next-btn');
-
       const navPlayBtn = document.getElementById('nav-music-play-btn');
       const navPlayIcon = document.getElementById('nav-music-play-icon');
       const navBtnLabel = document.getElementById('nav-music-btn-label');
       const navNextBtn = document.getElementById('nav-music-next-btn');
 
-      if (!audio || (!playBtn && !navPlayBtn) || !songs.length) return;
+      if (!audio || !navPlayBtn || !songs.length) return;
 
-      const PLAY_SVG = '<svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-      const PAUSE_SVG = '<svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
       const NAV_PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
       const NAV_PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
 
@@ -2190,10 +2154,8 @@ Nausad Aalam's Details:
       function updateUI(isPlaying) {
         const currentFile = songs[currentIndex] || '';
         const cleanTitle = formatSongTitle(currentFile);
-        const shortLabel = cleanTitle.length > 20 ? cleanTitle.slice(0, 19).trim() + '…' : cleanTitle;
         const navShortLabel = cleanTitle.length > 10 ? cleanTitle.slice(0, 9).trim() + '…' : cleanTitle;
 
-        syncButtonUI(playBtn, playIcon, btnLabel, nextBtn, isPlaying ? PAUSE_SVG : PLAY_SVG, isPlaying, cleanTitle, shortLabel, 'Play Song');
         syncButtonUI(navPlayBtn, navPlayIcon, navBtnLabel, navNextBtn, isPlaying ? NAV_PAUSE_SVG : NAV_PLAY_SVG, isPlaying, cleanTitle, navShortLabel, 'Play');
         if (hasStarted) updateMediaSession(cleanTitle);
       }
