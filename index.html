@@ -932,6 +932,31 @@
     <div class="ai-chat-window" id="ai-chat-window" aria-hidden="true">
       <!-- Chat Header -->
       <div class="ai-chat-header">
+        <div class="ai-chat-music-controls" id="ai-chat-music-controls">
+          <button type="button"
+                  class="ai-chat-play-btn"
+                  id="chat-music-play-btn"
+                  onclick="toggleMusicPlayer()"
+                  aria-label="Play song"
+                  aria-pressed="false"
+                  title="Play Song">
+            <span class="ai-chat-play-icon" id="chat-music-play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="ai-chat-play-label" id="chat-music-btn-label">Play Song</span>
+          </button>
+          <button type="button"
+                  class="ai-btn-icon ai-chat-next-btn"
+                  id="chat-music-next-btn"
+                  onclick="nextMusicTrack()"
+                  aria-label="Next song"
+                  title="Next Song"
+                  style="display: none;">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+          </button>
+        </div>
         <div class="ai-header-actions">
           <button type="button" class="ai-btn-icon" onclick="openGeminiModal()" title="Gemini AI Settings / API Key" aria-label="Gemini AI Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6 5.6 2.4-5.6 2.4L12 18l-2.4-5.6-5.6-2.4 5.6-2.4L12 2zM18 16l1.2 2.8 2.8 1.2-2.8 1.2L18 24l-1.2-2.8-2.8-1.2 2.8-1.2L18 16z"/></svg>
@@ -2009,10 +2034,17 @@ Nausad Aalam's Details:
       const btnLabel = document.getElementById('music-btn-label');
       const nextBtn = document.getElementById('music-next-btn');
 
-      if (!audio || !playBtn || !songs.length) return;
+      const chatPlayBtn = document.getElementById('chat-music-play-btn');
+      const chatPlayIcon = document.getElementById('chat-music-play-icon');
+      const chatBtnLabel = document.getElementById('chat-music-btn-label');
+      const chatNextBtn = document.getElementById('chat-music-next-btn');
+
+      if (!audio || (!playBtn && !chatPlayBtn) || !songs.length) return;
 
       const PLAY_SVG = '<svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
       const PAUSE_SVG = '<svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+      const CHAT_PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      const CHAT_PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
 
       let currentIndex = 0;
       let hasStarted = false;
@@ -2026,28 +2058,35 @@ Nausad Aalam's Details:
         return primaryPart || name.trim();
       }
 
+      function syncButtonUI(btn, iconEl, labelEl, nxtBtn, iconSvg, isPlaying, cleanTitle, shortLabel) {
+        if (!btn) return;
+        if (isPlaying) {
+          btn.classList.add('is-playing');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.setAttribute('aria-label', `Pause ${cleanTitle}`);
+          btn.title = `Playing (${currentIndex + 1}/${songs.length}): ${cleanTitle}`;
+          if (iconEl) iconEl.innerHTML = iconSvg;
+          if (labelEl) labelEl.textContent = shortLabel;
+          if (nxtBtn) nxtBtn.style.display = 'flex';
+        } else {
+          btn.classList.remove('is-playing');
+          btn.setAttribute('aria-pressed', 'false');
+          btn.setAttribute('aria-label', hasStarted ? `Resume ${cleanTitle}` : 'Play song');
+          btn.title = hasStarted ? `Paused (${currentIndex + 1}/${songs.length}): ${cleanTitle}` : 'Play Song';
+          if (iconEl) iconEl.innerHTML = iconSvg;
+          if (labelEl) labelEl.textContent = hasStarted ? 'Resume' : 'Play Song';
+          if (nxtBtn) nxtBtn.style.display = hasStarted ? 'flex' : 'none';
+        }
+      }
+
       function updateUI(isPlaying) {
         const currentFile = songs[currentIndex] || '';
         const cleanTitle = formatSongTitle(currentFile);
         const shortLabel = cleanTitle.length > 20 ? cleanTitle.slice(0, 19).trim() + '…' : cleanTitle;
+        const chatShortLabel = cleanTitle.length > 16 ? cleanTitle.slice(0, 15).trim() + '…' : cleanTitle;
 
-        if (isPlaying) {
-          playBtn.classList.add('is-playing');
-          playBtn.setAttribute('aria-pressed', 'true');
-          playBtn.setAttribute('aria-label', `Pause ${cleanTitle}`);
-          playBtn.title = `Playing (${currentIndex + 1}/${songs.length}): ${cleanTitle}`;
-          if (playIcon) playIcon.innerHTML = PAUSE_SVG;
-          if (btnLabel) btnLabel.textContent = shortLabel;
-          if (nextBtn) nextBtn.style.display = 'flex';
-        } else {
-          playBtn.classList.remove('is-playing');
-          playBtn.setAttribute('aria-pressed', 'false');
-          playBtn.setAttribute('aria-label', hasStarted ? `Resume ${cleanTitle}` : 'Play song');
-          playBtn.title = hasStarted ? `Paused (${currentIndex + 1}/${songs.length}): ${cleanTitle}` : 'Play Song';
-          if (playIcon) playIcon.innerHTML = PLAY_SVG;
-          if (btnLabel) btnLabel.textContent = hasStarted ? 'Resume' : 'Play Song';
-          if (nextBtn) nextBtn.style.display = hasStarted ? 'flex' : 'none';
-        }
+        syncButtonUI(playBtn, playIcon, btnLabel, nextBtn, isPlaying ? PAUSE_SVG : PLAY_SVG, isPlaying, cleanTitle, shortLabel);
+        syncButtonUI(chatPlayBtn, chatPlayIcon, chatBtnLabel, chatNextBtn, isPlaying ? CHAT_PAUSE_SVG : CHAT_PLAY_SVG, isPlaying, cleanTitle, chatShortLabel);
       }
 
       function loadTrack(index, shouldPlay) {
