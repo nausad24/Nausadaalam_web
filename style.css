@@ -506,8 +506,8 @@ body.ai-chat-is-open .navbar-wrapper .navbar {
 .nav-music-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-left: 0.25rem;
+  gap: 2px;
+  margin-left: -0.45rem;
 }
 
 .nav-music-btn {
@@ -808,7 +808,7 @@ body.ai-chat-is-open .navbar-wrapper .navbar {
     font-size: 0.85rem;
   }
   .nav-music-item {
-    margin-left: 0.1rem;
+    margin-left: -0.25rem;
   }
 }
 
