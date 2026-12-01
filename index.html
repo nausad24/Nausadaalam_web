@@ -239,7 +239,7 @@
         </span>
       </a>
 
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
         <span></span>
         <span></span>
         <span></span>
@@ -252,48 +252,6 @@
         <li><a href="#projects" class="nav-link">Projects &amp; Awards</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
-        <li class="nav-music-item">
-          <button type="button"
-                  class="nav-music-btn"
-                  id="nav-music-play-btn"
-                  onclick="toggleMusicPlayer()"
-                  aria-label="Play song"
-                  aria-pressed="false"
-                  title="Play Song">
-            <span class="nav-music-icon" id="nav-music-play-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </span>
-            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="nav-music-label" id="nav-music-btn-label">Play</span>
-          </button>
-          <button type="button"
-                  class="nav-music-next-btn"
-                  id="nav-music-next-btn"
-                  onclick="nextMusicTrack()"
-                  aria-label="Next song"
-                  title="Next Song"
-                  style="display: none;">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-            </svg>
-          </button>
-          <button type="button"
-                  class="nav-music-list-btn"
-                  id="nav-music-list-btn"
-                  onclick="toggleSongListDropdown()"
-                  aria-label="Open song list"
-                  aria-expanded="false"
-                  title="Song List (123)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="8" y1="6" x2="21" y2="6"/>
-              <line x1="8" y1="12" x2="21" y2="12"/>
-              <line x1="8" y1="18" x2="21" y2="18"/>
-              <circle cx="3.5" cy="6" r="1"/>
-              <circle cx="3.5" cy="12" r="1"/>
-              <circle cx="3.5" cy="18" r="1"/>
-            </svg>
-          </button>
-        </li>
       </ul>
 
       <div class="nav-actions">
@@ -303,20 +261,6 @@
             <path d="M7 17L17 7M17 7H7M17 7V17"/>
           </svg>
         </a>
-      </div>
-
-      <!-- Compact Song List Dropdown -->
-      <div class="nav-song-dropdown" id="nav-song-dropdown" aria-hidden="true" style="display: none;">
-        <div class="nav-song-head">
-          <span class="nav-song-title">🎵 Songs (<span id="nav-song-count">123</span>)</span>
-          <div class="nav-song-tools">
-            <button type="button" class="nav-song-tool-btn" onclick="prevMusicTrack()" title="Previous Song" aria-label="Previous Song">⏮</button>
-            <button type="button" class="nav-song-tool-btn" onclick="toggleShuffleMode()" id="nav-song-shuffle-btn" title="Shuffle Mode" aria-pressed="false">🔀</button>
-            <button type="button" class="nav-song-tool-btn" onclick="closeSongListDropdown()" title="Close" aria-label="Close song list">&times;</button>
-          </div>
-        </div>
-        <input type="search" id="nav-song-search" class="nav-song-search" placeholder="Search song or artist..." oninput="filterSongListDropdown(this.value)" autocomplete="off">
-        <div class="nav-song-list" id="nav-song-list"></div>
       </div>
     </nav>
   </header>
@@ -958,6 +902,48 @@
     <div class="ai-chat-window" id="ai-chat-window" aria-hidden="true">
       <!-- Chat Header -->
       <div class="ai-chat-header">
+        <div class="ai-chat-music-controls" id="ai-chat-music-controls">
+          <button type="button"
+                  class="ai-chat-play-btn"
+                  id="chat-music-play-btn"
+                  onclick="toggleMusicPlayer()"
+                  aria-label="Play song"
+                  aria-pressed="false"
+                  title="Play Song">
+            <span class="ai-chat-play-icon" id="chat-music-play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="ai-chat-play-label" id="chat-music-btn-label">Play</span>
+          </button>
+          <button type="button"
+                  class="ai-btn-icon ai-chat-next-btn"
+                  id="chat-music-next-btn"
+                  onclick="nextMusicTrack()"
+                  aria-label="Next song"
+                  title="Next Song"
+                  style="display: none;">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+          </button>
+          <button type="button"
+                  class="ai-chat-list-btn"
+                  id="chat-music-list-btn"
+                  onclick="toggleSongListOverlay()"
+                  aria-label="Open song list"
+                  aria-expanded="false"
+                  title="Song List (123)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <circle cx="3.5" cy="6" r="1"/>
+              <circle cx="3.5" cy="12" r="1"/>
+              <circle cx="3.5" cy="18" r="1"/>
+            </svg>
+          </button>
+        </div>
         <div class="ai-header-actions">
           <button type="button" class="ai-btn-icon" onclick="openGeminiModal()" title="Gemini AI Settings / API Key" aria-label="Gemini AI Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6 5.6 2.4-5.6 2.4L12 18l-2.4-5.6-5.6-2.4 5.6-2.4L12 2zM18 16l1.2 2.8 2.8 1.2-2.8 1.2L18 24l-1.2-2.8-2.8-1.2 2.8-1.2L18 16z"/></svg>
@@ -968,6 +954,25 @@
           <button type="button" class="ai-btn-icon" onclick="toggleAiChat()" title="Close Chat" aria-label="Close Chat">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
+        </div>
+        <div class="ai-chat-progress-track" id="chat-music-progress-track" title="Click to seek">
+          <div class="ai-chat-progress-fill" id="chat-music-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 123-Song Picker Overlay inside Chat Box -->
+      <div class="song-picker-overlay" id="song-picker-overlay" aria-hidden="true" style="display:none;">
+        <div class="song-picker-card">
+          <div class="song-picker-top">
+            <span class="song-picker-title">🎵 Songs (<span id="song-picker-count">123</span>)</span>
+            <div class="song-picker-actions">
+              <button type="button" class="song-mini-btn" onclick="prevMusicTrack()" title="Previous Song" aria-label="Previous Song">⏮</button>
+              <button type="button" class="song-mini-btn" onclick="toggleShuffleMode()" id="song-shuffle-btn" title="Shuffle Mode" aria-pressed="false">🔀</button>
+              <button type="button" class="gemini-card-close" onclick="closeSongListOverlay()" aria-label="Close song list">&times;</button>
+            </div>
+          </div>
+          <input type="search" id="song-picker-search" class="song-picker-search" placeholder="Search song or artist..." oninput="filterSongListOverlay(this.value)" autocomplete="off">
+          <div class="song-picker-list" id="song-picker-list"></div>
         </div>
       </div>
 
@@ -1097,7 +1102,22 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeCertModal();
+      if (e.key === 'Escape') {
+        closeCertModal();
+        const overlay = document.getElementById('gemini-key-overlay');
+        if (overlay && overlay.style.display !== 'none') {
+          closeGeminiModal();
+        } else if (typeof aiChatOpen !== 'undefined' && aiChatOpen) {
+          toggleAiChat();
+        }
+        if (navMenu && navMenu.classList.contains('nav-open')) {
+          navMenu.classList.remove('nav-open');
+          if (mobileToggle) {
+            mobileToggle.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        }
+      }
     });
 
     // Smooth scrolling, active nav state & chat-aware top navbar visibility
@@ -1154,24 +1174,30 @@
 
     // Mobile nav toggle
     if (mobileToggle && navMenu) {
+      const closeMobileMenu = () => {
+        navMenu.classList.remove('nav-open');
+        mobileToggle.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      };
+
       mobileToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('nav-open');
-        mobileToggle.classList.toggle('active');
+        const isOpen = navMenu.classList.toggle('nav-open');
+        mobileToggle.classList.toggle('active', isOpen);
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen && typeof window.closeSongListDropdown === 'function') {
+          window.closeSongListDropdown();
+        }
         updateNavbarVisibility();
       });
 
       navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          navMenu.classList.remove('nav-open');
-          mobileToggle.classList.remove('active');
-        });
+        link.addEventListener('click', closeMobileMenu);
       });
 
       // Close mobile nav when clicking anywhere outside
       document.addEventListener('click', (e) => {
         if (navMenu.classList.contains('nav-open') && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-          navMenu.classList.remove('nav-open');
-          mobileToggle.classList.remove('active');
+          closeMobileMenu();
         }
       });
     }
@@ -1573,26 +1599,43 @@
         return;
       }
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const parseSafeJson = async (resp) => {
+        const rawText = await resp.text();
+        if (!rawText) return {};
+        try {
+          return JSON.parse(rawText);
+        } catch {
+          return null;
+        }
+      };
+
+      const fetchWithAbort = async (url, options, timeoutMs) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      };
 
       try {
-        // 1. Try Vercel Serverless Function /api/contact first
-        let response = await fetch('/api/contact', {
+        // 1. Try Vercel Serverless Function /api/contact first (fast when RESEND_API_KEY or WEB3FORMS_ACCESS_KEY is set)
+        let response = await fetchWithAbort('/api/contact', {
           method: 'POST',
-          signal: controller.signal,
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
           body: JSON.stringify({ name, email, subject, message })
-        });
+        }, 6000);
 
-        // 2. If running on a static host without /api/contact (404/405), fall back to FormSubmit
-        if (response.status === 404 || response.status === 405) {
-          response = await fetch('https://formsubmit.co/ajax/nausadalam9714@gmail.com', {
+        let data = await parseSafeJson(response);
+
+        // 2. If /api/contact is absent (404/405) or has no server API key yet (configured === false), fall back to browser FormSubmit (30s timeout)
+        if (response.status === 404 || response.status === 405 || (data && data.configured === false)) {
+          response = await fetchWithAbort('https://formsubmit.co/ajax/nausadalam9714@gmail.com', {
             method: 'POST',
-            signal: controller.signal,
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'
@@ -1606,14 +1649,11 @@
               _template: 'table',
               message
             })
-          });
+          }, 30000);
+          data = await parseSafeJson(response);
         }
 
-        const rawText = await response.text();
-        let data = {};
-        try {
-          data = rawText ? JSON.parse(rawText) : {};
-        } catch (parseErr) {
+        if (!data) {
           throw new Error('Unexpected response from mail relay');
         }
 
@@ -1651,7 +1691,6 @@
         }
         if (submitText) submitText.textContent = 'Use Gmail Fallback';
       } finally {
-        clearTimeout(timeoutId);
         setTimeout(() => {
           submitBtn.disabled = false;
           submitBtn.style.opacity = '1';
@@ -1661,10 +1700,13 @@
       }
     }
 
-    // Line Following Cursor Ribbon Canvas
+    // Line Following Cursor Ribbon Canvas (Desktop/Laptop Mouse Only, Idle-Paused for Battery)
     (function () {
       const canvas = document.getElementById('cursor-trail');
       if (!canvas) return;
+      if (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+        return;
+      }
       const ctx = canvas.getContext('2d');
 
       let width = (canvas.width = window.innerWidth);
@@ -1678,9 +1720,23 @@
       const TOTAL_POINTS = 28;
       const points = [];
       let mouse = { x: width / 2, y: height / 2, active: false };
+      let rafId = null;
 
       for (let i = 0; i < TOTAL_POINTS; i++) {
         points.push({ x: width / 2, y: height / 2 });
+      }
+
+      function hexToRgba(hex, alpha) {
+        let c = hex.replace('#', '').trim();
+        if (c.length === 3) c = c.split('').map(x => x + x).join('');
+        const num = parseInt(c, 16);
+        return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+      }
+
+      function scheduleFrame() {
+        if (!rafId && !document.hidden) {
+          rafId = requestAnimationFrame(animate);
+        }
       }
 
       function updateMousePos(x, y) {
@@ -1693,26 +1749,22 @@
             p.y = y;
           }
         }
+        scheduleFrame();
       }
 
-      window.addEventListener('mousemove', (e) => updateMousePos(e.clientX, e.clientY));
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) {
-          updateMousePos(e.touches[0].clientX, e.touches[0].clientY);
+      window.addEventListener('mousemove', (e) => updateMousePos(e.clientX, e.clientY), { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
         }
-      }, { passive: true });
-
-      function hexToRgba(hex, alpha) {
-        let c = hex.replace('#', '').trim();
-        if (c.length === 3) c = c.split('').map(x => x + x).join('');
-        const num = parseInt(c, 16);
-        return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
-      }
+      });
 
       function animate() {
+        rafId = null;
         ctx.clearRect(0, 0, width, height);
 
-        if (mouse.active) {
+        if (mouse.active && !document.hidden) {
           const rootStyle = getComputedStyle(document.documentElement);
           const c1 = rootStyle.getPropertyValue('--cursor-color-1').trim() || '#00f0ff';
           const c2 = rootStyle.getPropertyValue('--cursor-color-2').trim() || '#7000ff';
@@ -1720,39 +1772,40 @@
           points[0].x += (mouse.x - points[0].x) * 0.42;
           points[0].y += (mouse.y - points[0].y) * 0.42;
 
+          let maxDist = Math.abs(mouse.x - points[0].x) + Math.abs(mouse.y - points[0].y);
           for (let i = 1; i < TOTAL_POINTS; i++) {
             points[i].x += (points[i - 1].x - points[i].x) * 0.35;
             points[i].y += (points[i - 1].y - points[i].y) * 0.35;
+            maxDist += Math.abs(points[i - 1].x - points[i].x) + Math.abs(points[i - 1].y - points[i].y);
           }
 
-          for (let i = 0; i < TOTAL_POINTS - 1; i++) {
-            const p1 = points[i];
-            const p2 = points[i + 1];
+          if (maxDist > 0.6) {
+            for (let i = 0; i < TOTAL_POINTS - 1; i++) {
+              const p1 = points[i];
+              const p2 = points[i + 1];
 
-            const progress = i / (TOTAL_POINTS - 1);
-            const alpha = 1 - progress * 0.85;
-            const lineWidth = Math.max(0.8, (1 - progress) * 3.6);
+              const progress = i / (TOTAL_POINTS - 1);
+              const alpha = 1 - progress * 0.85;
+              const lineWidth = Math.max(0.8, (1 - progress) * 3.6);
 
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
 
-            ctx.strokeStyle = i < TOTAL_POINTS * 0.45 
-              ? hexToRgba(c1, alpha) 
-              : hexToRgba(c2, alpha);
-            ctx.lineWidth = lineWidth;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = c1;
-            ctx.stroke();
+              ctx.strokeStyle = i < TOTAL_POINTS * 0.45 
+                ? hexToRgba(c1, alpha) 
+                : hexToRgba(c2, alpha);
+              ctx.lineWidth = lineWidth;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.shadowBlur = 12;
+              ctx.shadowColor = c1;
+              ctx.stroke();
+            }
+            rafId = requestAnimationFrame(animate);
           }
         }
-
-        requestAnimationFrame(animate);
       }
-
-      requestAnimationFrame(animate);
     })();
 
     // ==========================================
@@ -1771,7 +1824,8 @@
       if (typeof updateNavbarVisibility === 'function') {
         updateNavbarVisibility();
       }
-      if (aiChatOpen && inputEl) {
+      const isDesktopPointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (aiChatOpen && inputEl && isDesktopPointer) {
         setTimeout(() => inputEl.focus(), 300);
       }
     }
@@ -2133,21 +2187,23 @@ Nausad Aalam's Details:
     (function initWebsiteMusicPlayer() {
       const songs = Array.isArray(window.NAUSAD_SONGS) ? window.NAUSAD_SONGS : [];
       const audio = document.getElementById('site-bg-audio');
-      const navPlayBtn = document.getElementById('nav-music-play-btn');
-      const navPlayIcon = document.getElementById('nav-music-play-icon');
-      const navBtnLabel = document.getElementById('nav-music-btn-label');
-      const navNextBtn = document.getElementById('nav-music-next-btn');
-      const navListBtn = document.getElementById('nav-music-list-btn');
-      const songDropdown = document.getElementById('nav-song-dropdown');
-      const songListEl = document.getElementById('nav-song-list');
-      const songCountEl = document.getElementById('nav-song-count');
-      const songSearchEl = document.getElementById('nav-song-search');
-      const shuffleBtn = document.getElementById('nav-song-shuffle-btn');
+      const chatPlayBtn = document.getElementById('chat-music-play-btn');
+      const chatPlayIcon = document.getElementById('chat-music-play-icon');
+      const chatBtnLabel = document.getElementById('chat-music-btn-label');
+      const chatNextBtn = document.getElementById('chat-music-next-btn');
+      const chatListBtn = document.getElementById('chat-music-list-btn');
+      const progressTrack = document.getElementById('chat-music-progress-track');
+      const progressFill = document.getElementById('chat-music-progress-fill');
+      const pickerOverlay = document.getElementById('song-picker-overlay');
+      const pickerListEl = document.getElementById('song-picker-list');
+      const pickerCountEl = document.getElementById('song-picker-count');
+      const pickerSearchEl = document.getElementById('song-picker-search');
+      const shuffleBtn = document.getElementById('song-shuffle-btn');
 
-      if (!audio || !navPlayBtn || !songs.length) return;
+      if (!audio || !chatPlayBtn || !songs.length) return;
 
-      const NAV_PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-      const NAV_PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+      const CHAT_PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      const CHAT_PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
 
       let currentIndex = 0;
       let hasStarted = false;
@@ -2179,29 +2235,8 @@ Nausad Aalam's Details:
         } catch (e) {}
       }
 
-      function syncButtonUI(btn, iconEl, labelEl, nxtBtn, iconSvg, isPlaying, cleanTitle, shortLabel, idleText) {
-        if (!btn) return;
-        if (isPlaying) {
-          btn.classList.add('is-playing');
-          btn.setAttribute('aria-pressed', 'true');
-          btn.setAttribute('aria-label', `Pause ${cleanTitle}`);
-          btn.title = `Playing (${currentIndex + 1}/${songs.length}): ${cleanTitle}`;
-          if (iconEl) iconEl.innerHTML = iconSvg;
-          if (labelEl) labelEl.textContent = shortLabel;
-          if (nxtBtn) nxtBtn.style.display = 'flex';
-        } else {
-          btn.classList.remove('is-playing');
-          btn.setAttribute('aria-pressed', 'false');
-          btn.setAttribute('aria-label', hasStarted ? `Resume ${cleanTitle}` : 'Play song');
-          btn.title = hasStarted ? `Paused (${currentIndex + 1}/${songs.length}): ${cleanTitle}` : 'Play Song';
-          if (iconEl) iconEl.innerHTML = iconSvg;
-          if (labelEl) labelEl.textContent = hasStarted ? 'Resume' : idleText;
-          if (nxtBtn) nxtBtn.style.display = hasStarted ? 'flex' : 'none';
-        }
-      }
-
-      function renderSongDropdown() {
-        if (!songListEl) return;
+      function renderSongListOverlay() {
+        if (!pickerListEl) return;
         const q = searchQuery.trim().toLowerCase();
         const matches = [];
         for (let i = 0; i < songs.length; i++) {
@@ -2210,24 +2245,24 @@ Nausad Aalam's Details:
             matches.push({ idx: i, title });
           }
         }
-        if (songCountEl) songCountEl.textContent = matches.length;
+        if (pickerCountEl) pickerCountEl.textContent = matches.length;
         if (!matches.length) {
-          songListEl.innerHTML = '<div class="nav-song-empty">No matching songs found.</div>';
+          pickerListEl.innerHTML = '<div class="song-picker-empty">No matching songs found.</div>';
           return;
         }
-        songListEl.innerHTML = matches.map(m => {
+        pickerListEl.innerHTML = matches.map(m => {
           const active = hasStarted && m.idx === currentIndex;
-          return `<button type="button" class="nav-song-item${active ? ' active' : ''}" data-idx="${m.idx}">
-            <span class="nav-song-num">${String(m.idx + 1).padStart(3, '0')}</span>
-            <span class="nav-song-name">${escapeHtml(m.title)}</span>
-            <span class="nav-song-state">${active && !audio.paused ? '❚❚' : '▶'}</span>
+          return `<button type="button" class="song-picker-item${active ? ' active' : ''}" data-idx="${m.idx}">
+            <span class="song-item-num">${String(m.idx + 1).padStart(3, '0')}</span>
+            <span class="song-item-name">${escapeHtml(m.title)}</span>
+            <span class="song-item-state">${active && !audio.paused ? '❚❚' : '▶'}</span>
           </button>`;
         }).join('');
       }
 
-      if (songListEl) {
-        songListEl.addEventListener('click', (e) => {
-          const item = e.target.closest('.nav-song-item');
+      if (pickerListEl) {
+        pickerListEl.addEventListener('click', (e) => {
+          const item = e.target.closest('.song-picker-item');
           if (!item) return;
           const idx = parseInt(item.getAttribute('data-idx'), 10);
           if (!isNaN(idx)) {
@@ -2243,11 +2278,28 @@ Nausad Aalam's Details:
       function updateUI(isPlaying) {
         const currentFile = songs[currentIndex] || '';
         const cleanTitle = formatSongTitle(currentFile);
-        const navShortLabel = cleanTitle.length > 10 ? cleanTitle.slice(0, 9).trim() + '…' : cleanTitle;
+        const chatShortLabel = cleanTitle.length > 16 ? cleanTitle.slice(0, 15).trim() + '…' : cleanTitle;
 
-        syncButtonUI(navPlayBtn, navPlayIcon, navBtnLabel, navNextBtn, isPlaying ? NAV_PAUSE_SVG : NAV_PLAY_SVG, isPlaying, cleanTitle, navShortLabel, 'Play');
+        if (isPlaying) {
+          chatPlayBtn.classList.add('is-playing');
+          chatPlayBtn.setAttribute('aria-pressed', 'true');
+          chatPlayBtn.setAttribute('aria-label', `Pause ${cleanTitle}`);
+          chatPlayBtn.title = `Playing (${currentIndex + 1}/${songs.length}): ${cleanTitle}`;
+          if (chatPlayIcon) chatPlayIcon.innerHTML = CHAT_PAUSE_SVG;
+          if (chatBtnLabel) chatBtnLabel.textContent = chatShortLabel;
+          if (chatNextBtn) chatNextBtn.style.display = 'inline-flex';
+        } else {
+          chatPlayBtn.classList.remove('is-playing');
+          chatPlayBtn.setAttribute('aria-pressed', 'false');
+          chatPlayBtn.setAttribute('aria-label', hasStarted ? `Resume ${cleanTitle}` : 'Play song');
+          chatPlayBtn.title = hasStarted ? `Paused (${currentIndex + 1}/${songs.length}): ${cleanTitle}` : 'Play Song';
+          if (chatPlayIcon) chatPlayIcon.innerHTML = CHAT_PLAY_SVG;
+          if (chatBtnLabel) chatBtnLabel.textContent = hasStarted ? 'Resume' : 'Play';
+          if (chatNextBtn) chatNextBtn.style.display = hasStarted ? 'inline-flex' : 'none';
+        }
+
         if (hasStarted) updateMediaSession(cleanTitle);
-        if (songDropdown && songDropdown.style.display !== 'none') renderSongDropdown();
+        if (pickerOverlay && pickerOverlay.style.display !== 'none') renderSongListOverlay();
       }
 
       function getNextIndex(step) {
@@ -2265,6 +2317,7 @@ Nausad Aalam's Details:
         currentIndex = ((index % songs.length) + songs.length) % songs.length;
         const filename = songs[currentIndex];
         audio.src = 'mp3/' + encodeURIComponent(filename);
+        if (progressFill) progressFill.style.width = '0%';
         hasStarted = true;
         if (shouldPlay) {
           const playPromise = audio.play();
@@ -2320,47 +2373,48 @@ Nausad Aalam's Details:
         }
       };
 
-      window.toggleSongListDropdown = function () {
-        if (!songDropdown) return;
-        const open = songDropdown.style.display === 'none';
+      window.toggleSongListOverlay = function () {
+        if (!pickerOverlay) return;
+        const open = pickerOverlay.style.display === 'none';
         if (open) {
-          const nm = document.getElementById('nav-links');
-          const mt = document.getElementById('mobile-toggle');
-          if (nm && nm.classList.contains('nav-open')) {
-            nm.classList.remove('nav-open');
-            if (mt) mt.classList.remove('active');
-          }
-          renderSongDropdown();
-          songDropdown.style.display = 'flex';
-          songDropdown.setAttribute('aria-hidden', 'false');
-          if (navListBtn) navListBtn.setAttribute('aria-expanded', 'true');
-          if (songSearchEl) setTimeout(() => songSearchEl.focus(), 60);
+          renderSongListOverlay();
+          pickerOverlay.style.display = 'flex';
+          pickerOverlay.setAttribute('aria-hidden', 'false');
+          if (chatListBtn) chatListBtn.setAttribute('aria-expanded', 'true');
+          if (pickerSearchEl) setTimeout(() => pickerSearchEl.focus(), 60);
         } else {
-          window.closeSongListDropdown();
+          window.closeSongListOverlay();
         }
       };
 
-      window.closeSongListDropdown = function () {
-        if (!songDropdown) return;
-        songDropdown.style.display = 'none';
-        songDropdown.setAttribute('aria-hidden', 'true');
-        if (navListBtn) navListBtn.setAttribute('aria-expanded', 'false');
+      window.closeSongListOverlay = function () {
+        if (!pickerOverlay) return;
+        pickerOverlay.style.display = 'none';
+        pickerOverlay.setAttribute('aria-hidden', 'true');
+        if (chatListBtn) chatListBtn.setAttribute('aria-expanded', 'false');
       };
 
-      window.filterSongListDropdown = function (val) {
+      window.filterSongListOverlay = function (val) {
         searchQuery = val || '';
-        renderSongDropdown();
+        renderSongListOverlay();
       };
 
-      document.addEventListener('click', (e) => {
-        if (!songDropdown || songDropdown.style.display === 'none') return;
-        if (!songDropdown.contains(e.target) && (!navListBtn || !navListBtn.contains(e.target))) {
-          window.closeSongListDropdown();
-        }
+      if (progressTrack) {
+        progressTrack.addEventListener('click', (e) => {
+          if (!audio.duration || isNaN(audio.duration)) return;
+          const rect = progressTrack.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          audio.currentTime = ratio * audio.duration;
+        });
+      }
+
+      audio.addEventListener('timeupdate', () => {
+        if (!progressFill || !audio.duration || isNaN(audio.duration)) return;
+        progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') window.closeSongListDropdown();
+        if (e.key === 'Escape') window.closeSongListOverlay();
       });
 
       window.handleChatMusicCommand = function (text) {
