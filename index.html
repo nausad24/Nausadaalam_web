@@ -2381,7 +2381,8 @@ Nausad Aalam's Details:
           pickerOverlay.style.display = 'flex';
           pickerOverlay.setAttribute('aria-hidden', 'false');
           if (chatListBtn) chatListBtn.setAttribute('aria-expanded', 'true');
-          if (pickerSearchEl) setTimeout(() => pickerSearchEl.focus(), 60);
+          const isDesktopPointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+          if (pickerSearchEl && isDesktopPointer) setTimeout(() => pickerSearchEl.focus(), 60);
         } else {
           window.closeSongListOverlay();
         }

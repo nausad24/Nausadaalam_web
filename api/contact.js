@@ -1,6 +1,5 @@
-// Vercel Serverless Function: Delivers contact form messages via Resend, Web3Forms, or FormSubmit relay
+// Vercel Serverless Function: Delivers contact form messages via Resend or Web3Forms
 const TARGET_EMAIL = process.env.CONTACT_TO_EMAIL || 'nausadalam9714@gmail.com';
-const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://nausadaalam.com.np';
 
 function setCorsHeaders(res) {
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -87,47 +86,6 @@ async function sendViaWeb3Forms({ name, email, subject, message }) {
   return { ok: true, provider: 'web3forms' };
 }
 
-async function sendViaFormSubmit({ name, email, subject, message }) {
-  const response = await fetchWithTimeout(`https://formsubmit.co/ajax/${encodeURIComponent(TARGET_EMAIL)}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      Origin: SITE_ORIGIN,
-      Referer: `${SITE_ORIGIN}/`
-    },
-    body: JSON.stringify({
-      name,
-      email,
-      _subject: subject,
-      _replyto: email,
-      _captcha: 'false',
-      _template: 'table',
-      message
-    })
-  });
-
-  const rawText = await response.text();
-  let data = {};
-  try {
-    data = rawText ? JSON.parse(rawText) : {};
-  } catch {
-    throw new Error(`FormSubmit returned non-JSON response (HTTP ${response.status})`);
-  }
-
-  const isSuccess = response.ok && (data.success === 'true' || data.success === true);
-  const respMsg = String(data.message || '').toLowerCase();
-  const needsActivation = respMsg.includes('activation') || respMsg.includes('actived') || respMsg.includes('activate');
-
-  if (isSuccess) {
-    return { ok: true, provider: 'formsubmit' };
-  }
-  if (needsActivation) {
-    return { ok: false, needsActivation: true, provider: 'formsubmit', message: data.message };
-  }
-  throw new Error(data.message || `FormSubmit failed with HTTP ${response.status}`);
-}
-
 module.exports = async function handler(req, res) {
   setCorsHeaders(res);
 
@@ -164,6 +122,14 @@ module.exports = async function handler(req, res) {
 
   const hasDedicatedProvider = Boolean(process.env.RESEND_API_KEY || process.env.WEB3FORMS_ACCESS_KEY);
 
+  if (!hasDedicatedProvider) {
+    return res.status(503).json({
+      ok: false,
+      configured: false,
+      error: 'No server mail provider key configured'
+    });
+  }
+
   try {
     const resendResult = await sendViaResend({ name, email, subject, message });
     if (resendResult) return res.status(200).json(resendResult);
@@ -171,16 +137,11 @@ module.exports = async function handler(req, res) {
     const web3Result = await sendViaWeb3Forms({ name, email, subject, message });
     if (web3Result) return res.status(200).json(web3Result);
 
-    const formSubmitResult = await sendViaFormSubmit({ name, email, subject, message });
-    if (formSubmitResult.needsActivation) {
-      return res.status(202).json(formSubmitResult);
-    }
-    return res.status(200).json(formSubmitResult);
+    return res.status(503).json({ ok: false, configured: false, error: 'No server mail provider available' });
   } catch (err) {
-    const statusCode = hasDedicatedProvider ? 502 : 503;
-    return res.status(statusCode).json({
+    return res.status(502).json({
       ok: false,
-      configured: hasDedicatedProvider,
+      configured: true,
       error: err?.name === 'AbortError' ? 'Upstream mail relay timed out' : (err?.message || 'Mail delivery failed')
     });
   }
