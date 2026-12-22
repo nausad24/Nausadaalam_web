@@ -1069,8 +1069,7 @@
         setTimeout(() => lockInput.focus(), 50);
       }
 
-      lockForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
+      async function checkPin(showErrorIfWrong) {
         const val = lockInput.value.trim();
         const hex = await sha256Hex(val);
         const ok = hex ? hex === LOCK_HASH : val === '2432';
@@ -1078,7 +1077,7 @@
           sessionStorage.setItem(LOCK_SESSION_KEY, '1');
           lockError.textContent = '';
           unlockApp();
-        } else {
+        } else if (showErrorIfWrong) {
           lockError.textContent = 'Incorrect password';
           lockInput.value = '';
           lockCard.classList.remove('shake');
@@ -1086,6 +1085,18 @@
           lockCard.classList.add('shake');
           lockInput.focus();
         }
+      }
+
+      lockInput.addEventListener('input', () => {
+        lockError.textContent = '';
+        if (lockInput.value.trim().length >= 4) {
+          checkPin(true);
+        }
+      });
+
+      lockForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        checkPin(true);
       });
 
       const STORAGE_KEY = 'na_ca_inter_audit_mcq_v1';
