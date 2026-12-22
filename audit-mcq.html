@@ -759,6 +759,101 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Password Lock Overlay */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-overlay.hidden { display: none; }
+    .lock-card {
+      width: min(380px, 100%);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .lock-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .lock-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .lock-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .lock-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      letter-spacing: 0.32em;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.16s ease;
+    }
+    .lock-input:focus { border-color: var(--accent); }
+    .lock-card.shake { animation: lockShake 0.32s ease; }
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .lock-error {
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--wrong);
+      margin-bottom: 12px;
+    }
+    .lock-submit {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #04121f;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.16s ease;
+    }
+    .lock-submit:hover { filter: brightness(1.08); }
+    .lock-back {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .lock-back:hover { color: var(--accent); }
+
     @media (max-width: 960px) {
       .workspace.split {
         grid-template-columns: 1fr;
@@ -785,7 +880,22 @@
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- Password Lock Screen -->
+  <div class="lock-overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon" aria-hidden="true">🔒</div>
+      <h2 id="lockTitle">MCQ</h2>
+      <p>Enter password to open</p>
+      <form id="lockForm" autocomplete="off">
+        <input type="password" inputmode="numeric" id="lockInput" class="lock-input" placeholder="••••" autofocus aria-label="Password" required>
+        <div class="lock-error" id="lockError"></div>
+        <button type="submit" class="lock-submit">Unlock</button>
+      </form>
+      <a href="index.html" class="lock-back">← Back to home</a>
+    </div>
+  </div>
+
+  <div class="app" id="appRoot" style="visibility:hidden;">
     <!-- Top Header -->
     <header class="topbar">
       <div class="topbar-left">
@@ -930,6 +1040,54 @@
   <script src="audit-mcq-data.js"></script>
   <script>
     (function () {
+      // Passcode Gate (SHA-256)
+      const LOCK_HASH = 'b553e6af4fb183a84375bf1e79a2be2768fc3c50344bff533a9baba97bd537fe';
+      const LOCK_SESSION_KEY = 'na_mcq_unlocked_v1';
+      const lockOverlay = document.getElementById('lockOverlay');
+      const lockCard = document.getElementById('lockCard');
+      const lockForm = document.getElementById('lockForm');
+      const lockInput = document.getElementById('lockInput');
+      const lockError = document.getElementById('lockError');
+      const appRoot = document.getElementById('appRoot');
+
+      function unlockApp() {
+        lockOverlay.classList.add('hidden');
+        appRoot.style.visibility = 'visible';
+      }
+
+      async function sha256Hex(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return null;
+      }
+
+      if (sessionStorage.getItem(LOCK_SESSION_KEY) === '1') {
+        unlockApp();
+      } else {
+        setTimeout(() => lockInput.focus(), 50);
+      }
+
+      lockForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const val = lockInput.value.trim();
+        const hex = await sha256Hex(val);
+        const ok = hex ? hex === LOCK_HASH : val === '2432';
+        if (ok) {
+          sessionStorage.setItem(LOCK_SESSION_KEY, '1');
+          lockError.textContent = '';
+          unlockApp();
+        } else {
+          lockError.textContent = 'Incorrect password';
+          lockInput.value = '';
+          lockCard.classList.remove('shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('shake');
+          lockInput.focus();
+        }
+      });
+
       const STORAGE_KEY = 'na_ca_inter_audit_mcq_v1';
       const data = window.AUDIT_MCQ_DATA;
       if (!data || !Array.isArray(data.papers)) {
@@ -1580,6 +1738,7 @@
 
       // Keyboard Shortcuts
       document.addEventListener('keydown', (e) => {
+        if (!lockOverlay.classList.contains('hidden')) return;
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
         const key = e.key.toLowerCase();
         if (key === 'arrowleft' && currentIdx > 0) { currentIdx--; renderCurrent(); }
