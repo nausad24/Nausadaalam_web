@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CA Inter Audit MCQ Studio (May 2026 – Jan 2027) | Nausad Aalam</title>
+  <meta name="description" content="Interactive full-screen CA Intermediate Paper 5 (Auditing & Ethics) MCQ practice studio covering all 84 RTP & MTP MCQs from May 2026 to January 2027 with keyword highlighter and auto-save progress.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg-elevated: #101624;
+      --bg-card: #131b2c;
+      --bg-soft: #1a243a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #eef2ff;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --correct: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.14);
+      --correct-border: rgba(34, 197, 94, 0.55);
+      --wrong: #ef4444;
+      --wrong-bg: rgba(239, 68, 68, 0.14);
+      --wrong-border: rgba(239, 68, 68, 0.55);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --hl-yellow: rgba(250, 204, 21, 0.42);
+      --hl-green: rgba(74, 222, 128, 0.36);
+      --hl-pink: rgba(244, 114, 182, 0.36);
+      --hl-blue: rgba(96, 165, 250, 0.38);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+      --reader-size: 16px;
+      --reader-lh: 1.72;
+    }
+
+    html[data-theme="sepia"] {
+      --bg: #f6f0e4;
+      --bg-elevated: #efe6d5;
+      --bg-card: #fcf8ef;
+      --bg-soft: #e8dcc6;
+      --border: rgba(92, 68, 42, 0.16);
+      --border-strong: rgba(92, 68, 42, 0.30);
+      --text: #2c2218;
+      --text-muted: #5c4b39;
+      --text-dim: #7f6d59;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --correct: #15803d;
+      --correct-bg: rgba(22, 163, 74, 0.12);
+      --correct-border: rgba(21, 128, 61, 0.5);
+      --wrong: #b91c1c;
+      --wrong-bg: rgba(220, 38, 38, 0.10);
+      --wrong-border: rgba(185, 28, 28, 0.5);
+      --hl-yellow: rgba(250, 204, 21, 0.52);
+      --hl-green: rgba(74, 222, 128, 0.42);
+      --hl-pink: rgba(244, 114, 182, 0.36);
+      --hl-blue: rgba(96, 165, 250, 0.38);
+      --shadow: 0 10px 30px rgba(68, 48, 24, 0.08);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #edf2f7;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.24);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --correct: #16a34a;
+      --correct-bg: rgba(22, 163, 74, 0.11);
+      --correct-border: rgba(22, 163, 74, 0.5);
+      --wrong: #dc2626;
+      --wrong-bg: rgba(220, 38, 38, 0.09);
+      --wrong-border: rgba(220, 38, 38, 0.5);
+      --hl-yellow: rgba(253, 224, 71, 0.65);
+      --hl-green: rgba(134, 239, 172, 0.62);
+      --hl-pink: rgba(249, 168, 212, 0.56);
+      --hl-blue: rgba(147, 197, 253, 0.58);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    button, select, input { font-family: inherit; color: inherit; }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .brand-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .brand-back:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .studio-title {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .studio-title h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .studio-title span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--correct);
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+      opacity: 0.85;
+      transition: transform 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+    .save-pill.flash { transform: scale(1.06); opacity: 1; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); background: var(--bg-soft); }
+    .icon-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 3px;
+      background: var(--bg-soft);
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--correct));
+      transition: width 0.25s ease;
+    }
+
+    /* Secondary Toolbar (Filters + Highlighter + Stats) */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-control {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .stat-chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .stat-chip.ok { color: var(--correct); }
+    .stat-chip.bad { color: var(--wrong); }
+    .stat-chip.acc { color: var(--accent); }
+
+    /* Highlighter Bar */
+    .hl-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .hl-bar.pen-on {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.16);
+    }
+    .hl-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .hl-swatch:hover { transform: scale(1.12); }
+    .hl-swatch.selected { border-color: var(--text); transform: scale(1.12); }
+    .hl-swatch[data-color="yellow"] { background: #facc15; }
+    .hl-swatch[data-color="green"] { background: #4ade80; }
+    .hl-swatch[data-color="pink"] { background: #f472b6; }
+    .hl-swatch[data-color="blue"] { background: #60a5fa; }
+
+    .hl-toggle {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-muted);
+    }
+    .hl-toggle.active {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .hl-toggle.eraser-active {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .workspace.split {
+      grid-template-columns: minmax(320px, 46%) 1fr;
+    }
+
+    .pane {
+      overflow-y: auto;
+      padding: 22px 26px 40px;
+      min-height: 0;
+      scroll-behavior: smooth;
+    }
+    .pane::-webkit-scrollbar { width: 8px; }
+    .pane::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .case-pane {
+      border-right: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .case-card {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .case-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .case-text {
+      font-size: calc(var(--reader-size) - 0.5px);
+      line-height: var(--reader-lh);
+      color: var(--text);
+      white-space: pre-wrap;
+      user-select: text;
+    }
+
+    .question-pane {
+      background: var(--bg);
+    }
+    .question-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+    .badge.paper { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); background: var(--accent-soft); }
+    .badge.case { color: #a78bfa; border-color: rgba(167, 139, 250, 0.35); background: rgba(167, 139, 250, 0.14); }
+    .badge.num { font-family: 'JetBrains Mono', monospace; color: var(--text); }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pen-hint {
+      display: none;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    body.hl-mode-pen .pen-hint,
+    body.hl-mode-erase .pen-hint { display: block; }
+    body.hl-mode-erase .pen-hint {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    body.hl-mode-pen .hl-surface { cursor: text; }
+    body.hl-mode-erase mark.user-hl { cursor: pointer; outline: 1px dashed var(--wrong); }
+
+    mark.user-hl {
+      border-radius: 4px;
+      padding: 1px 2px;
+      color: inherit;
+    }
+    mark.user-hl.yellow { background: var(--hl-yellow); }
+    mark.user-hl.green { background: var(--hl-green); }
+    mark.user-hl.pink { background: var(--hl-pink); }
+    mark.user-hl.blue { background: var(--hl-blue); }
+
+    .question-text {
+      font-size: calc(var(--reader-size) + 1px);
+      line-height: 1.62;
+      font-weight: 600;
+      margin-bottom: 22px;
+      white-space: pre-wrap;
+      user-select: text;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .option-row:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    body.hl-mode-pen .option-row:hover,
+    body.hl-mode-erase .option-row:hover {
+      transform: none;
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .opt-text {
+      flex: 1;
+      font-size: calc(var(--reader-size) - 0.5px);
+      line-height: 1.58;
+      padding-top: 2px;
+      white-space: pre-wrap;
+      user-select: text;
+    }
+    .opt-status {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      align-self: center;
+      display: none;
+    }
+
+    .option-row.correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+    }
+    .option-row.correct .opt-key {
+      background: var(--correct);
+      color: #ffffff;
+      border-color: var(--correct);
+    }
+    .option-row.correct .opt-status {
+      display: inline-block;
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .option-row.incorrect {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+    }
+    .option-row.incorrect .opt-key {
+      background: var(--wrong);
+      color: #ffffff;
+      border-color: var(--wrong);
+    }
+    .option-row.incorrect .opt-status {
+      display: inline-block;
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .option-row.locked { cursor: default; }
+    .option-row.locked:hover { transform: none; }
+
+    /* Feedback Banner */
+    .feedback-box {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .feedback-box.show { display: flex; }
+    .feedback-box.ok {
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+      color: var(--correct);
+    }
+    .feedback-box.bad {
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    /* Empty State */
+    .empty-state {
+      max-width: 520px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 32px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .empty-state h2 { font-size: 19px; margin-bottom: 8px; }
+    .empty-state p { color: var(--text-muted); font-size: 14px; margin-bottom: 18px; }
+
+    /* Bottom Navigation */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 18px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #04121f;
+      border-color: var(--accent);
+    }
+    .nav-btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .kbd-hints {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .kbd {
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    /* Drawer (Question Navigator) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 92vw);
+      background: var(--bg-elevated);
+      border-left: 1px solid var(--border);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .drawer-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 17px; }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .nav-paper-group { margin-bottom: 18px; }
+    .nav-paper-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+    .q-tile {
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .q-tile.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct); }
+    .q-tile.incorrect { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong); }
+    .q-tile.current { box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
+    .q-tile.bookmarked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .workspace.split {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        overflow-y: auto;
+      }
+      .case-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: 40vh;
+      }
+      .pane { padding: 16px 14px 28px; }
+      .question-card { padding: 18px 16px; }
+      .kbd-hints { display: none; }
+      .studio-title span { display: none; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 8px 10px; }
+      .toolbar { padding: 8px 10px; }
+      .save-pill { display: none; }
+      .brand-back span { display: none; }
+      .icon-btn .btn-lbl { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="index.html" class="brand-back" title="Back to Portfolio">
+          ← <span>Back</span>
+        </a>
+        <div class="studio-title">
+          <h1>CA Inter Audit MCQ Studio</h1>
+          <span>Paper 5 • RTP &amp; MTP (May 2026 – Jan 2027) • 84 MCQs</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="save-pill" id="savePill" title="Every attempt & highlight auto-saves locally">✓ Saved</div>
+        <button class="icon-btn" id="fontDownBtn" title="Decrease font size">A-</button>
+        <button class="icon-btn" id="fontUpBtn" title="Increase font size">A+</button>
+        <button class="icon-btn" id="themeBtn" title="Switch reading theme (Dark / Sepia / Light)">🌙 <span class="btn-lbl">Theme</span></button>
+        <button class="icon-btn" id="drawerBtn" title="Open Question Map">▦ <span class="btn-lbl">All Qs</span></button>
+        <button class="icon-btn" id="fullscreenBtn" title="Toggle Fullscreen (F)">⛶ <span class="btn-lbl">Full</span></button>
+      </div>
+    </header>
+
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- Filter & Highlighter Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <select class="select-control" id="paperFilter" aria-label="Filter by Paper">
+          <option value="all">All Papers (84 MCQs)</option>
+        </select>
+        <select class="select-control" id="statusFilter" aria-label="Filter by Status">
+          <option value="all">All Status</option>
+          <option value="unattempted">Unattempted</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+          <option value="bookmarked">Bookmarked ★</option>
+        </select>
+        <select class="select-control" id="typeFilter" aria-label="Filter by Type">
+          <option value="all">Case + Individual</option>
+          <option value="case-based">Case-Based Only</option>
+          <option value="individual">Individual Only</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="hl-bar" id="hlBar" title="Highlighter Pen: select any text to highlight keywords (Shortcut: H)">
+          <button class="hl-toggle" id="penToggleBtn" title="Toggle Highlighter Pen (H)">🖊️ Pen</button>
+          <button class="hl-swatch selected" data-color="yellow" title="Yellow highlighter"></button>
+          <button class="hl-swatch" data-color="green" title="Green highlighter"></button>
+          <button class="hl-swatch" data-color="pink" title="Pink highlighter"></button>
+          <button class="hl-swatch" data-color="blue" title="Blue highlighter"></button>
+          <button class="hl-toggle" id="eraseToggleBtn" title="Eraser: click a highlight to remove it">🧽</button>
+          <button class="hl-toggle" id="clearHlBtn" title="Clear highlights on current question">✕</button>
+        </div>
+
+        <div class="stats-strip" id="statsStrip">
+          <span class="stat-chip" id="statAttempted">0/84</span>
+          <span class="stat-chip ok" id="statCorrect">✓ 0</span>
+          <span class="stat-chip bad" id="statWrong">✗ 0</span>
+          <span class="stat-chip acc" id="statAcc">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Study Workspace -->
+    <main class="workspace" id="workspace">
+      <section class="pane case-pane" id="casePane" hidden>
+        <div class="case-card">
+          <div class="case-label" id="caseLabel">CASE SCENARIO</div>
+          <div class="case-text hl-surface" id="caseText" data-hl-key=""></div>
+        </div>
+      </section>
+
+      <section class="pane question-pane" id="questionPane">
+        <div class="question-card" id="questionCard">
+          <div class="q-meta">
+            <div class="q-badges">
+              <span class="badge paper" id="badgePaper"></span>
+              <span class="badge num" id="badgeNum"></span>
+              <span class="badge case" id="badgeType"></span>
+            </div>
+            <div class="q-actions">
+              <button class="icon-btn" id="bookmarkBtn" title="Bookmark for revision (M)">☆ <span class="btn-lbl">Save</span></button>
+              <button class="icon-btn" id="retryBtn" title="Clear answer to re-attempt this question" hidden>↻ <span class="btn-lbl">Re-attempt</span></button>
+            </div>
+          </div>
+
+          <div class="pen-hint" id="penHint">
+            🖊️ Highlighter Pen ON — drag across any keyword in the case, question, or options to highlight (saved automatically). Press H to exit.
+          </div>
+
+          <div class="question-text hl-surface" id="questionText" data-hl-key=""></div>
+
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="feedback-box" id="feedbackBox">
+            <span id="feedbackMsg"></span>
+            <button class="nav-btn primary" id="feedbackNextBtn" style="height:32px;padding:0 14px;font-size:12.5px;">Next →</button>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h2>No questions match this filter</h2>
+          <p>Try switching back to All Papers or All Status to continue practicing.</p>
+          <button class="nav-btn primary" id="resetFiltersBtn">Show All 84 MCQs</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Controls -->
+    <footer class="bottombar">
+      <button class="nav-btn" id="prevBtn">← Previous</button>
+      <div class="kbd-hints">
+        <span><kbd class="kbd">A–D</kbd> Answer</span>
+        <span><kbd class="kbd">←/→</kbd> Navigate</span>
+        <span><kbd class="kbd">H</kbd> Highlight</span>
+        <span><kbd class="kbd">M</kbd> Bookmark</span>
+        <span><kbd class="kbd">F</kbd> Fullscreen</span>
+      </div>
+      <button class="nav-btn primary" id="nextBtn">Next →</button>
+    </footer>
+  </div>
+
+  <!-- Question Navigator Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Question Navigator">
+    <div class="drawer-header">
+      <h2>Question Map</h2>
+      <button class="icon-btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer">
+      <button class="icon-btn" id="exportBtn" title="Download backup JSON">⬇ Export Backup</button>
+      <button class="icon-btn" id="importBtn" title="Restore backup JSON">⬆ Import</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button class="icon-btn" id="resetPaperBtn" style="color:var(--wrong);border-color:var(--wrong-border);">Reset Attempts</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="audit-mcq-data.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'na_ca_inter_audit_mcq_v1';
+      const data = window.AUDIT_MCQ_DATA;
+      if (!data || !Array.isArray(data.papers)) {
+        document.getElementById('questionCard').innerHTML = '<p>Failed to load MCQ data. Please refresh the page.</p>';
+        return;
+      }
+
+      // Flatten all questions with paper + case references
+      const papersById = {};
+      const casesById = {};
+      const allQuestions = [];
+      data.papers.forEach(p => {
+        papersById[p.id] = p;
+        p.cases.forEach(c => { casesById[c.id] = c; });
+        p.questions.forEach((q, idxInPaper) => {
+          allQuestions.push({
+            ...q,
+            globalIndex: allQuestions.length,
+            paperId: p.id,
+            paperShort: p.shortLabel,
+            paperTitle: p.title,
+            paperAttempt: p.attempt,
+            paperType: p.type,
+            caseObj: q.caseId ? casesById[q.caseId] : null,
+            idxInPaper
+          });
+        });
+      });
+
+      const defaultState = {
+        attempts: {},       // { [qId]: { selected: 'A', correct: true, ts: 123 } }
+        bookmarks: {},      // { [qId]: true }
+        highlights: {},     // { [hlKey]: [{ start, end, color }] }
+        theme: 'dark',      // dark | sepia | light
+        fontSize: 16,
+        paperFilter: 'all',
+        statusFilter: 'all',
+        typeFilter: 'all',
+        lastQuestionId: allQuestions[0]?.id || null
+      };
+
+      let state = loadState();
+      let hlMode = 'off';     // 'off' | 'pen' | 'erase'
+      let hlColor = 'yellow'; // yellow | green | pink | blue
+      let filtered = [];
+      let currentIdx = 0;
+
+      // DOM refs
+      const paperFilter = document.getElementById('paperFilter');
+      const statusFilter = document.getElementById('statusFilter');
+      const typeFilter = document.getElementById('typeFilter');
+      const workspace = document.getElementById('workspace');
+      const casePane = document.getElementById('casePane');
+      const caseLabel = document.getElementById('caseLabel');
+      const caseText = document.getElementById('caseText');
+      const questionCard = document.getElementById('questionCard');
+      const emptyState = document.getElementById('emptyState');
+      const badgePaper = document.getElementById('badgePaper');
+      const badgeNum = document.getElementById('badgeNum');
+      const badgeType = document.getElementById('badgeType');
+      const questionText = document.getElementById('questionText');
+      const optionsList = document.getElementById('optionsList');
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackMsg = document.getElementById('feedbackMsg');
+      const feedbackNextBtn = document.getElementById('feedbackNextBtn');
+      const bookmarkBtn = document.getElementById('bookmarkBtn');
+      const retryBtn = document.getElementById('retryBtn');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const savePill = document.getElementById('savePill');
+      const progressFill = document.getElementById('progressFill');
+      const statAttempted = document.getElementById('statAttempted');
+      const statCorrect = document.getElementById('statCorrect');
+      const statWrong = document.getElementById('statWrong');
+      const statAcc = document.getElementById('statAcc');
+      const hlBar = document.getElementById('hlBar');
+      const penToggleBtn = document.getElementById('penToggleBtn');
+      const eraseToggleBtn = document.getElementById('eraseToggleBtn');
+      const clearHlBtn = document.getElementById('clearHlBtn');
+      const penHint = document.getElementById('penHint');
+      const themeBtn = document.getElementById('themeBtn');
+      const drawer = document.getElementById('drawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const drawerBody = document.getElementById('drawerBody');
+      const toastEl = document.getElementById('toast');
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(defaultState),
+            ...parsed,
+            attempts: parsed.attempts || {},
+            bookmarks: parsed.bookmarks || {},
+            highlights: parsed.highlights || {}
+          };
+        } catch (e) {
+          return structuredClone(defaultState);
+        }
+      }
+
+      let flashTimer;
+      function saveState(label) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          savePill.textContent = label || '✓ Saved';
+          savePill.classList.add('flash');
+          clearTimeout(flashTimer);
+          flashTimer = setTimeout(() => {
+            savePill.classList.remove('flash');
+            savePill.textContent = '✓ Saved';
+          }, 900);
+        } catch (e) {
+          showToast('Storage full — please export a backup.');
+        }
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      }
+
+      // Populate paper dropdown
+      data.papers.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.shortLabel} (${p.questions.length} Qs)`;
+        paperFilter.appendChild(opt);
+      });
+
+      // Apply theme & font size
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const icon = state.theme === 'dark' ? '🌙' : state.theme === 'sepia' ? '📜' : '☀️';
+        const name = state.theme === 'dark' ? 'Dark' : state.theme === 'sepia' ? 'Sepia' : 'Light';
+        themeBtn.innerHTML = `${icon} <span class="btn-lbl">${name}</span>`;
+      }
+      function applyFontSize() {
+        document.documentElement.style.setProperty('--reader-size', state.fontSize + 'px');
+      }
+
+      // Sync filter dropdowns from saved state
+      paperFilter.value = state.paperFilter || 'all';
+      statusFilter.value = state.statusFilter || 'all';
+      typeFilter.value = state.typeFilter || 'all';
+
+      function computeFiltered() {
+        filtered = allQuestions.filter(q => {
+          if (state.paperFilter !== 'all' && q.paperId !== state.paperFilter) return false;
+          if (state.typeFilter !== 'all' && q.type !== state.typeFilter) return false;
+          const att = state.attempts[q.id];
+          if (state.statusFilter === 'unattempted' && att) return false;
+          if (state.statusFilter === 'correct' && (!att || !att.correct)) return false;
+          if (state.statusFilter === 'incorrect' && (!att || att.correct)) return false;
+          if (state.statusFilter === 'bookmarked' && !state.bookmarks[q.id]) return false;
+          return true;
+        });
+      }
+
+      function updateStats() {
+        const scope = state.paperFilter === 'all'
+          ? allQuestions
+          : allQuestions.filter(q => q.paperId === state.paperFilter);
+        let attCount = 0, okCount = 0, badCount = 0;
+        scope.forEach(q => {
+          const a = state.attempts[q.id];
+          if (a) {
+            attCount++;
+            if (a.correct) okCount++; else badCount++;
+          }
+        });
+        const acc = attCount ? Math.round((okCount / attCount) * 100) : 0;
+        statAttempted.textContent = `${attCount}/${scope.length}`;
+        statCorrect.textContent = `✓ ${okCount}`;
+        statWrong.textContent = `✗ ${badCount}`;
+        statAcc.textContent = `${acc}%`;
+        progressFill.style.width = `${scope.length ? (attCount / scope.length) * 100 : 0}%`;
+      }
+
+      // HTML-safe highlight rendering from plain text + [{start, end, color}]
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderWithHighlights(text, hlKey) {
+        const ranges = (state.highlights[hlKey] || [])
+          .filter(r => r && r.end > r.start && r.start < text.length)
+          .map(r => ({
+            start: Math.max(0, r.start),
+            end: Math.min(text.length, r.end),
+            color: r.color || 'yellow'
+          }))
+          .sort((a, b) => a.start - b.start || a.end - b.end);
+
+        if (!ranges.length) return escapeHtml(text);
+
+        // Flatten non-overlapping (later highlight wins where overlapped)
+        const chars = new Array(text.length).fill(null);
+        ranges.forEach(r => {
+          for (let i = r.start; i < r.end; i++) chars[i] = r.color;
+        });
+
+        let html = '';
+        let i = 0;
+        while (i < text.length) {
+          const c = chars[i];
+          let j = i + 1;
+          while (j < text.length && chars[j] === c) j++;
+          const seg = escapeHtml(text.slice(i, j));
+          if (c) {
+            html += `<mark class="user-hl ${c}" data-hl-key="${hlKey}" data-start="${i}" data-end="${j}">${seg}</mark>`;
+          } else {
+            html += seg;
+          }
+          i = j;
+        }
+        return html;
+      }
+
+      function getSelectionOffsets(containerEl) {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || sel.rangeCount === 0) return null;
+        const range = sel.getRangeAt(0);
+        if (!containerEl.contains(range.startContainer) || !containerEl.contains(range.endContainer)) {
+          return null;
+        }
+        const preStart = range.cloneRange();
+        preStart.selectNodeContents(containerEl);
+        preStart.setEnd(range.startContainer, range.startOffset);
+        const start = preStart.toString().length;
+
+        const preEnd = range.cloneRange();
+        preEnd.selectNodeContents(containerEl);
+        preEnd.setEnd(range.endContainer, range.endOffset);
+        const end = preEnd.toString().length;
+
+        if (end <= start) return null;
+        return { start, end };
+      }
+
+      function addHighlight(hlKey, start, end, color) {
+        if (!state.highlights[hlKey]) state.highlights[hlKey] = [];
+        state.highlights[hlKey].push({ start, end, color });
+        saveState('✓ Highlight saved');
+      }
+
+      function removeHighlightRange(hlKey, start, end) {
+        const list = state.highlights[hlKey];
+        if (!list) return;
+        const updated = [];
+        list.forEach(r => {
+          // If no overlap, keep
+          if (r.end <= start || r.start >= end) {
+            updated.push(r);
+          } else {
+            if (r.start < start) updated.push({ start: r.start, end: start, color: r.color });
+            if (r.end > end) updated.push({ start: end, end: r.end, color: r.color });
+          }
+        });
+        if (updated.length) state.highlights[hlKey] = updated;
+        else delete state.highlights[hlKey];
+        saveState('✓ Removed');
+      }
+
+      function renderCurrent() {
+        updateStats();
+        if (!filtered.length) {
+          workspace.classList.remove('split');
+          casePane.hidden = true;
+          questionCard.hidden = true;
+          emptyState.hidden = false;
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          return;
+        }
+
+        if (currentIdx < 0) currentIdx = 0;
+        if (currentIdx >= filtered.length) currentIdx = filtered.length - 1;
+
+        const q = filtered[currentIdx];
+        state.lastQuestionId = q.id;
+        saveState();
+
+        questionCard.hidden = false;
+        emptyState.hidden = true;
+
+        // Case scenario split view
+        if (q.caseObj) {
+          workspace.classList.add('split');
+          casePane.hidden = false;
+          caseLabel.textContent = q.caseObj.label;
+          const cKey = `case:${q.caseObj.id}`;
+          caseText.dataset.hlKey = cKey;
+          caseText.innerHTML = renderWithHighlights(q.caseObj.text, cKey);
+        } else {
+          workspace.classList.remove('split');
+          casePane.hidden = true;
+        }
+
+        badgePaper.textContent = q.paperShort;
+        badgeNum.textContent = `Q${q.number} (${currentIdx + 1}/${filtered.length})`;
+        badgeType.textContent = q.type === 'case-based' ? 'CASE-BASED' : 'INDIVIDUAL';
+
+        // Bookmark button
+        const isBm = !!state.bookmarks[q.id];
+        bookmarkBtn.classList.toggle('active', isBm);
+        bookmarkBtn.innerHTML = `${isBm ? '★' : '☆'} <span class="btn-lbl">${isBm ? 'Saved' : 'Save'}</span>`;
+
+        // Question text
+        const qKey = `q:${q.id}`;
+        questionText.dataset.hlKey = qKey;
+        questionText.innerHTML = renderWithHighlights(q.question, qKey);
+
+        // Attempt status
+        const att = state.attempts[q.id];
+        retryBtn.hidden = !att;
+
+        // Options
+        optionsList.innerHTML = '';
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          const optTextStr = q.options[letter];
+          const oKey = `opt:${q.id}:${letter}`;
+          const row = document.createElement('div');
+          row.className = 'option-row';
+          row.setAttribute('role', 'button');
+          row.setAttribute('tabindex', '0');
+          row.dataset.letter = letter;
+
+          let statusText = '';
+          if (att) {
+            row.classList.add('locked');
+            if (letter === q.answer) {
+              row.classList.add('correct');
+              statusText = letter === att.selected ? '✓ Correct' : '✓ Answer';
+            } else if (letter === att.selected && !att.correct) {
+              row.classList.add('incorrect');
+              statusText = '✗ Your Pick';
+            }
+          }
+
+          row.innerHTML = `
+            <span class="opt-key">${letter}</span>
+            <span class="opt-text hl-surface" data-hl-key="${oKey}">${renderWithHighlights(optTextStr, oKey)}</span>
+            <span class="opt-status">${statusText}</span>
+          `;
+
+          row.addEventListener('click', (e) => {
+            if (hlMode !== 'off') return; // allow text selection / erasing without submitting
+            if (window.getSelection() && !window.getSelection().isCollapsed) return;
+            if (state.attempts[q.id]) return;
+            attemptQuestion(q, letter);
+          });
+          row.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && hlMode === 'off' && !state.attempts[q.id]) {
+              e.preventDefault();
+              attemptQuestion(q, letter);
+            }
+          });
+          optionsList.appendChild(row);
+        });
+
+        // Feedback box
+        if (att) {
+          feedbackBox.className = `feedback-box show ${att.correct ? 'ok' : 'bad'}`;
+          feedbackMsg.textContent = att.correct
+            ? `✓ Correct! Official ICAI answer is (${q.answer}). Progress saved.`
+            : `✗ Incorrect. You selected (${att.selected}). Official ICAI answer is (${q.answer}).`;
+          feedbackNextBtn.hidden = currentIdx >= filtered.length - 1;
+        } else {
+          feedbackBox.className = 'feedback-box';
+        }
+
+        prevBtn.disabled = currentIdx === 0;
+        nextBtn.disabled = currentIdx >= filtered.length - 1;
+      }
+
+      function attemptQuestion(q, letter) {
+        const isCorrect = letter === q.answer;
+        state.attempts[q.id] = {
+          selected: letter,
+          correct: isCorrect,
+          ts: Date.now()
+        };
+        saveState(isCorrect ? '✓ Saved (Correct)' : '✓ Saved (Review)');
+        renderCurrent();
+      }
+
+      // Highlighting events (event delegation on workspace)
+      function applyHighlightFromSelection() {
+        if (hlMode !== 'pen') return;
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) return;
+        const node = sel.anchorNode?.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+        const surface = node?.closest?.('.hl-surface');
+        if (!surface || !surface.dataset.hlKey) return;
+        const offs = getSelectionOffsets(surface);
+        if (!offs) return;
+        addHighlight(surface.dataset.hlKey, offs.start, offs.end, hlColor);
+        sel.removeAllRanges();
+        renderCurrent();
+      }
+      workspace.addEventListener('mouseup', applyHighlightFromSelection);
+      workspace.addEventListener('touchend', () => setTimeout(applyHighlightFromSelection, 80));
+
+      workspace.addEventListener('click', (e) => {
+        if (hlMode !== 'erase') return;
+        const mark = e.target.closest('mark.user-hl');
+        if (!mark) return;
+        e.stopPropagation();
+        removeHighlightRange(mark.dataset.hlKey, Number(mark.dataset.start), Number(mark.dataset.end));
+        renderCurrent();
+      });
+
+      function setHlMode(mode) {
+        hlMode = mode;
+        document.body.classList.toggle('hl-mode-pen', mode === 'pen');
+        document.body.classList.toggle('hl-mode-erase', mode === 'erase');
+        penToggleBtn.classList.toggle('active', mode === 'pen');
+        eraseToggleBtn.classList.toggle('eraser-active', mode === 'erase');
+        hlBar.classList.toggle('pen-on', mode === 'pen');
+        if (mode === 'pen') {
+          penHint.textContent = `🖊️ Highlighter Pen ON (${hlColor}) — drag across any keyword in the case, question, or options to highlight. Press H to turn off.`;
+        } else if (mode === 'erase') {
+          penHint.textContent = `🧽 Eraser ON — click any highlighted keyword to remove it. Press Esc to exit.`;
+        }
+      }
+
+      penToggleBtn.addEventListener('click', () => setHlMode(hlMode === 'pen' ? 'off' : 'pen'));
+      eraseToggleBtn.addEventListener('click', () => setHlMode(hlMode === 'erase' ? 'off' : 'erase'));
+
+      document.querySelectorAll('.hl-swatch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.hl-swatch').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          hlColor = btn.dataset.color;
+          setHlMode('pen');
+        });
+      });
+
+      clearHlBtn.addEventListener('click', () => {
+        const q = filtered[currentIdx];
+        if (!q) return;
+        let removed = 0;
+        const keys = [`q:${q.id}`, ...['A', 'B', 'C', 'D'].map(l => `opt:${q.id}:${l}`)];
+        if (q.caseObj) keys.push(`case:${q.caseObj.id}`);
+        keys.forEach(k => {
+          if (state.highlights[k]) { delete state.highlights[k]; removed++; }
+        });
+        if (removed) {
+          saveState('✓ Cleared');
+          renderCurrent();
+          showToast('Cleared highlights on this question.');
+        } else {
+          showToast('No highlights on this question.');
+        }
+      });
+
+      // Bookmark & Retry
+      bookmarkBtn.addEventListener('click', () => {
+        const q = filtered[currentIdx];
+        if (!q) return;
+        if (state.bookmarks[q.id]) delete state.bookmarks[q.id];
+        else state.bookmarks[q.id] = true;
+        saveState('✓ Saved');
+        renderCurrent();
+      });
+
+      retryBtn.addEventListener('click', () => {
+        const q = filtered[currentIdx];
+        if (!q) return;
+        delete state.attempts[q.id];
+        saveState('✓ Reset Q');
+        renderCurrent();
+      });
+
+      // Navigation
+      prevBtn.addEventListener('click', () => { if (currentIdx > 0) { currentIdx--; renderCurrent(); } });
+      nextBtn.addEventListener('click', () => { if (currentIdx < filtered.length - 1) { currentIdx++; renderCurrent(); } });
+      feedbackNextBtn.addEventListener('click', () => { if (currentIdx < filtered.length - 1) { currentIdx++; renderCurrent(); } });
+
+      // Filters
+      function onFilterChange() {
+        state.paperFilter = paperFilter.value;
+        state.statusFilter = statusFilter.value;
+        state.typeFilter = typeFilter.value;
+        computeFiltered();
+        currentIdx = 0;
+        saveState();
+        renderCurrent();
+      }
+      paperFilter.addEventListener('change', onFilterChange);
+      statusFilter.addEventListener('change', onFilterChange);
+      typeFilter.addEventListener('change', onFilterChange);
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        paperFilter.value = 'all';
+        statusFilter.value = 'all';
+        typeFilter.value = 'all';
+        onFilterChange();
+      });
+
+      // Font Size
+      document.getElementById('fontDownBtn').addEventListener('click', () => {
+        state.fontSize = Math.max(13, state.fontSize - 1);
+        applyFontSize();
+        saveState();
+      });
+      document.getElementById('fontUpBtn').addEventListener('click', () => {
+        state.fontSize = Math.min(22, state.fontSize + 1);
+        applyFontSize();
+        saveState();
+      });
+
+      // Theme Switcher
+      const themes = ['dark', 'sepia', 'light'];
+      themeBtn.addEventListener('click', () => {
+        state.theme = themes[(themes.indexOf(state.theme) + 1) % themes.length];
+        applyTheme();
+        saveState();
+      });
+
+      // Fullscreen API
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+      document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
+
+      // Drawer (Question Map)
+      function openDrawer() {
+        drawerBody.innerHTML = '';
+        const curQ = filtered[currentIdx];
+        data.papers.forEach(p => {
+          const group = document.createElement('div');
+          group.className = 'nav-paper-group';
+          const done = p.questions.filter(q => state.attempts[q.id]).length;
+          group.innerHTML = `<div class="nav-paper-title"><span>${p.shortLabel}</span><span>${done}/${p.questions.length}</span></div>`;
+          const grid = document.createElement('div');
+          grid.className = 'q-grid';
+          p.questions.forEach(q => {
+            const tile = document.createElement('button');
+            tile.className = 'q-tile';
+            tile.textContent = q.number;
+            const att = state.attempts[q.id];
+            if (att) tile.classList.add(att.correct ? 'correct' : 'incorrect');
+            if (state.bookmarks[q.id]) tile.classList.add('bookmarked');
+            if (curQ && curQ.id === q.id) tile.classList.add('current');
+            tile.addEventListener('click', () => {
+              // Ensure question is visible in filter
+              let idx = filtered.findIndex(item => item.id === q.id);
+              if (idx === -1) {
+                paperFilter.value = 'all';
+                statusFilter.value = 'all';
+                typeFilter.value = 'all';
+                state.paperFilter = 'all';
+                state.statusFilter = 'all';
+                state.typeFilter = 'all';
+                computeFiltered();
+                idx = filtered.findIndex(item => item.id === q.id);
+              }
+              currentIdx = idx;
+              renderCurrent();
+              closeDrawer();
+            });
+            grid.appendChild(tile);
+          });
+          group.appendChild(grid);
+          drawerBody.appendChild(group);
+        });
+        drawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+      }
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+      }
+      document.getElementById('drawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      // Export / Import / Reset
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ca-inter-audit-mcq-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON downloaded!');
+      });
+      const importFile = document.getElementById('importFile');
+      document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+      importFile.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(String(reader.result));
+            state = {
+              ...structuredClone(defaultState),
+              ...imported,
+              attempts: imported.attempts || {},
+              bookmarks: imported.bookmarks || {},
+              highlights: imported.highlights || {}
+            };
+            saveState('✓ Restored');
+            applyTheme();
+            applyFontSize();
+            paperFilter.value = state.paperFilter;
+            statusFilter.value = state.statusFilter;
+            typeFilter.value = state.typeFilter;
+            computeFiltered();
+            currentIdx = 0;
+            renderCurrent();
+            showToast('Progress & highlights restored!');
+          } catch (err) {
+            showToast('Invalid backup file.');
+          }
+        };
+        reader.readAsText(file);
+        importFile.value = '';
+      });
+
+      document.getElementById('resetPaperBtn').addEventListener('click', () => {
+        const scopeLabel = state.paperFilter === 'all' ? 'ALL 84 questions' : papersById[state.paperFilter]?.shortLabel;
+        if (!confirm(`Reset attempts for ${scopeLabel}? (Your keyword highlights will be kept.)`)) return;
+        const scope = state.paperFilter === 'all'
+          ? allQuestions
+          : allQuestions.filter(q => q.paperId === state.paperFilter);
+        scope.forEach(q => { delete state.attempts[q.id]; });
+        saveState('✓ Reset');
+        renderCurrent();
+        openDrawer();
+        showToast(`Attempts reset for ${scopeLabel}.`);
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+        const key = e.key.toLowerCase();
+        if (key === 'arrowleft' && currentIdx > 0) { currentIdx--; renderCurrent(); }
+        else if (key === 'arrowright' && currentIdx < filtered.length - 1) { currentIdx++; renderCurrent(); }
+        else if (key === 'h') { setHlMode(hlMode === 'pen' ? 'off' : 'pen'); }
+        else if (key === 'escape') { setHlMode('off'); closeDrawer(); }
+        else if (key === 'f') { toggleFullscreen(); }
+        else if (key === 'm') { bookmarkBtn.click(); }
+        else if (['a', 'b', 'c', 'd'].includes(key) && hlMode === 'off' && filtered[currentIdx]) {
+          const q = filtered[currentIdx];
+          if (!state.attempts[q.id]) {
+            attemptQuestion(q, key.toUpperCase());
+          }
+        }
+      });
+
+      // Initial render
+      applyTheme();
+      applyFontSize();
+      computeFiltered();
+      if (state.lastQuestionId) {
+        const idx = filtered.findIndex(q => q.id === state.lastQuestionId);
+        if (idx !== -1) currentIdx = idx;
+      }
+      renderCurrent();
+    })();
+  </script>
+</body>
+</html>
