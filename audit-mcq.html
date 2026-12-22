@@ -854,28 +854,199 @@
     }
     .lock-back:hover { color: var(--accent); }
 
+    .case-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .case-header-row .case-label { margin-bottom: 0; }
+    .case-toggle-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mobile-q-pos {
+      display: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
     @media (max-width: 960px) {
       .workspace.split {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
+        display: block;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .workspace:not(.split) {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
       }
       .case-pane {
         border-right: none;
         border-bottom: 1px solid var(--border);
-        max-height: 40vh;
+        max-height: none;
+        overflow: visible;
+        padding: 12px 14px;
       }
-      .pane { padding: 16px 14px 28px; }
-      .question-card { padding: 18px 16px; }
+      .case-toggle-btn { display: inline-flex; }
+      .case-pane.collapsed .case-text { display: none; }
+      .case-pane.collapsed .case-header-row { margin-bottom: 0; }
+      .case-text {
+        font-size: calc(var(--reader-size) - 0.5px);
+        line-height: 1.66;
+        margin-top: 8px;
+        max-height: 46vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-right: 4px;
+      }
+      .question-pane {
+        overflow: visible;
+        padding: 14px 12px 24px;
+      }
+      .pane { padding: 14px 12px 24px; }
+      .question-card {
+        padding: 16px 14px;
+        border-radius: 15px;
+      }
       .kbd-hints { display: none; }
+      .mobile-q-pos { display: inline-flex; align-items: center; }
       .studio-title span { display: none; }
     }
-    @media (max-width: 600px) {
-      .topbar { padding: 8px 10px; }
-      .toolbar { padding: 8px 10px; }
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 8px 10px;
+        padding-top: max(8px, env(safe-area-inset-top));
+        gap: 6px;
+      }
+      .topbar-left { gap: 6px; min-width: 0; flex: 1; }
+      .topbar-right { gap: 4px; flex-shrink: 0; }
+      .studio-title h1 { font-size: 13.5px; }
       .save-pill { display: none; }
+      .brand-back { padding: 6px 10px; font-size: 13px; }
       .brand-back span { display: none; }
+      .icon-btn {
+        height: 34px;
+        min-width: 34px;
+        padding: 0 8px;
+        font-size: 12px;
+      }
       .icon-btn .btn-lbl { display: none; }
+
+      /* Compact single-swipe filter row + compact highlighter row */
+      .toolbar {
+        padding: 7px 10px;
+        gap: 7px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toolbar-group {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 1px;
+      }
+      .toolbar-group::-webkit-scrollbar { display: none; }
+      .select-control {
+        flex-shrink: 0;
+        height: 32px;
+        font-size: 12px;
+        padding: 0 8px;
+      }
+      .hl-bar {
+        flex-shrink: 0;
+        padding: 2px 6px;
+        gap: 5px;
+      }
+      .hl-swatch { width: 21px; height: 21px; }
+      .hl-toggle { height: 28px; padding: 0 7px; font-size: 11.5px; }
+      .stats-strip {
+        flex-shrink: 0;
+        gap: 8px;
+        font-size: 11px;
+        padding-left: 4px;
+      }
+
+      /* Comfortable reading & thumb-friendly options */
+      .q-meta { margin-bottom: 12px; gap: 6px; }
+      .badge { font-size: 10.5px; padding: 3px 8px; }
+      .question-text {
+        font-size: calc(var(--reader-size) + 0px);
+        line-height: 1.56;
+        margin-bottom: 16px;
+      }
+      .options-list { gap: 10px; }
+      .option-row {
+        padding: 12px 12px;
+        gap: 10px;
+        border-radius: 12px;
+        flex-wrap: wrap;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .opt-key {
+        width: 28px;
+        height: 28px;
+        font-size: 12.5px;
+        border-radius: 8px;
+      }
+      .opt-text {
+        font-size: calc(var(--reader-size) - 1px);
+        line-height: 1.5;
+        min-width: calc(100% - 42px);
+      }
+      .opt-status {
+        margin-left: 38px;
+        font-size: 11px;
+        padding: 2px 8px;
+      }
+      .feedback-box {
+        padding: 12px 13px;
+        font-size: 13px;
+        gap: 10px;
+      }
+      .feedback-box .nav-btn { width: 100%; justify-content: center; height: 38px !important; }
+
+      /* Thumb-friendly sticky bottom bar with safe-area padding */
+      .bottombar {
+        padding: 9px 12px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        gap: 8px;
+      }
+      .nav-btn {
+        height: 44px;
+        padding: 0 16px;
+        font-size: 13.5px;
+        border-radius: 12px;
+        flex: 1;
+        justify-content: center;
+        max-width: 150px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-q-pos { flex-shrink: 0; }
+
+      /* Wider touch tiles in drawer */
+      .drawer { padding: 16px 14px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+      .q-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+      .q-tile { height: 42px; font-size: 13px; }
     }
   </style>
 </head>
@@ -964,7 +1135,10 @@
     <main class="workspace" id="workspace">
       <section class="pane case-pane" id="casePane" hidden>
         <div class="case-card">
-          <div class="case-label" id="caseLabel">CASE SCENARIO</div>
+          <div class="case-header-row">
+            <div class="case-label" id="caseLabel">CASE SCENARIO</div>
+            <button type="button" class="case-toggle-btn" id="caseToggleBtn" aria-expanded="true">Hide Case ▴</button>
+          </div>
           <div class="case-text hl-surface" id="caseText" data-hl-key=""></div>
         </div>
       </section>
@@ -1007,7 +1181,8 @@
 
     <!-- Bottom Controls -->
     <footer class="bottombar">
-      <button class="nav-btn" id="prevBtn">← Previous</button>
+      <button class="nav-btn" id="prevBtn">← Prev</button>
+      <button type="button" class="mobile-q-pos" id="mobileQPos" title="Open Question Map">1/84</button>
       <div class="kbd-hints">
         <span><kbd class="kbd">A–D</kbd> Answer</span>
         <span><kbd class="kbd">←/→</kbd> Navigate</span>
@@ -1152,8 +1327,10 @@
       const typeFilter = document.getElementById('typeFilter');
       const workspace = document.getElementById('workspace');
       const casePane = document.getElementById('casePane');
+      const caseToggleBtn = document.getElementById('caseToggleBtn');
       const caseLabel = document.getElementById('caseLabel');
       const caseText = document.getElementById('caseText');
+      const mobileQPos = document.getElementById('mobileQPos');
       const questionCard = document.getElementById('questionCard');
       const emptyState = document.getElementById('emptyState');
       const badgePaper = document.getElementById('badgePaper');
@@ -1409,6 +1586,9 @@
         badgePaper.textContent = q.paperShort;
         badgeNum.textContent = `Q${q.number} (${currentIdx + 1}/${filtered.length})`;
         badgeType.textContent = q.type === 'case-based' ? 'CASE-BASED' : 'INDIVIDUAL';
+        mobileQPos.textContent = `${currentIdx + 1}/${filtered.length} ▦`;
+        // Reset scroll position smoothly on mobile when moving to next question
+        if (window.innerWidth <= 960) workspace.scrollTop = 0;
 
         // Bookmark button
         const isBm = !!state.bookmarks[q.id];
@@ -1686,6 +1866,12 @@
         drawerBackdrop.classList.remove('open');
       }
       document.getElementById('drawerBtn').addEventListener('click', openDrawer);
+      mobileQPos.addEventListener('click', openDrawer);
+      caseToggleBtn.addEventListener('click', () => {
+        const collapsed = casePane.classList.toggle('collapsed');
+        caseToggleBtn.textContent = collapsed ? 'Read Case ▾' : 'Hide Case ▴';
+        caseToggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      });
       document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
       drawerBackdrop.addEventListener('click', closeDrawer);
 
